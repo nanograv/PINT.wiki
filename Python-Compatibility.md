@@ -14,16 +14,21 @@ While in Python 2 the division between two integers is always the integer part o
 
 ### Print function
 `print` is a function in Python 3. This means that while in Python 2 (without the `print_function` import from '__future__') we wrote 
+
 ```
 #!python
 print a
 ```
+
 we now write
+
 ```
 #!python
 print(a)
 ```
+
 `print a,` (a way not to print a newline at the end of the print) now becomes `print(a, end='')`.
+
 `print >>fobj, a` now becomes `print(a, file=fobj)`
 
 ### Unicode
