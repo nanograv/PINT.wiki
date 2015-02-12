@@ -1,0 +1,1 @@
+For PINT, we recommend following the [writing portable code](http://astropy.readthedocs.org/en/latest/development/codeguide.html) practices as specified by the Astropy project.
