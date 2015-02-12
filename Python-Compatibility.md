@@ -4,7 +4,8 @@ For PINT, we recommend following the [writing portable code](http://astropy.read
 A good start for Python 2/3 compatibility is adding the following line at the very top of each Python source:
 ```
 #!python
-from __future__ import (print_function, division, unicode_literals, absolute_import)
+from __future__ import (print_function, division, unicode_literals,
+                        absolute_import)
 ``` 
 This will allow to write Python 2 code with part of the new syntax introduced by Python 3, making the code automatically compatible with the two versions.
 
