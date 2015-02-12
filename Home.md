@@ -4,3 +4,4 @@
 * [[Python Compatibility]]
 * Code Architecture
 * Installation Notes
+* [[Feature Planning]]
