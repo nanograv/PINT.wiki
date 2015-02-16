@@ -41,8 +41,9 @@ print(a)
 `print >>fobj, a` now becomes `print(a, file=fobj)`
 
 ### Unicode
-In Python 3, strings are by default Unicode while in Python 2 they were by default byte strings. By adding the `from __future__ import unicode_literals`, one instates the Python 3 behavior in all Python versions. To specify byte strings, now one has to add a letter `b` in front of the string `b 'This is a byte string'`
+In Python 3, strings are by default Unicode while in Python 2 they were by default byte strings. By adding the `from __future__ import unicode_literals`, one instates the Python 3 behavior in all Python versions. To specify byte strings, now one has to add a letter `b` in front of the string: `b'This is a byte string'`
 
+[... Add about the use of `str()`, the elimination of `basestring`, and so on]
 
 ### Import
 Since Python 2.7, *relative imports* are allowed. PINT uses them, e.g. in `models/spindown.py`:
