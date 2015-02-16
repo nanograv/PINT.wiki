@@ -1,16 +1,15 @@
 For PINT, we recommend following the [writing portable code](http://astropy.readthedocs.org/en/latest/development/codeguide.html) practices as specified by the Astropy project.
 
+## Python 2/3 compatibility
 The target Python releases are:
 
-- Python 2: &ge 2.6
+- Python 2: 2.6 or older. This allows to make PINT function in "reasonably" old Linux machines
 
-- Python 3: &ge 3.3
+- Python 3: 3.3 or older.
 
 This allows for easier writing of code that is portable between different Python versions.
-
 The recommended workflow is to write Python 3 code that is compatible with Python 2, rather than vice versa.
 
-## Python 2/3 compatibility
 A good start for Python 2/3 compatibility is adding the following line at the very top of each Python source:
 ```
 #!python
@@ -52,4 +51,4 @@ Since Python 2.7, *relative imports* are allowed. PINT uses them, e.g. in `model
 from .parameter import Parameter, MJDParameter
 from .timing_model import TimingModel, MissingParameter
 ```
-This is incompatible with Python 2.6. Adding the `from __future__ import absolute_import` line makes it work in Python &ge 2.5.
+This is incompatible with Python 2.6. Adding the `from __future__ import absolute_import` line makes it work in Python 2.5 or newer.
