@@ -1,5 +1,15 @@
 For PINT, we recommend following the [writing portable code](http://astropy.readthedocs.org/en/latest/development/codeguide.html) practices as specified by the Astropy project.
 
+The target Python releases are:
+
+- Python 2: &ge 2.6
+
+- Python 3: &ge 3.3
+
+This allows for easier writing of code that is portable between different Python versions.
+
+The recommended workflow is to write Python 3 code that is compatible with Python 2, rather than vice versa.
+
 ## Python 2/3 compatibility
 A good start for Python 2/3 compatibility is adding the following line at the very top of each Python source:
 ```
@@ -32,6 +42,14 @@ print(a)
 `print >>fobj, a` now becomes `print(a, file=fobj)`
 
 ### Unicode
-TBD
+In Python 3, strings are by default Unicode while in Python 2 they were by default byte strings. By adding the `from __future__ import unicode_literals`, one instates the Python 3 behavior in all Python versions. To specify byte strings, now one has to add a letter `b` in front of the string `b 'This is a byte string'`
+
+
 ### Import
-TBD
+Since Python 2.7, *relative imports* are allowed. PINT uses them, e.g. in `models/spindown.py`:
+```
+#!python
+from .parameter import Parameter, MJDParameter
+from .timing_model import TimingModel, MissingParameter
+```
+This is incompatible with Python 2.6. Adding the `from __future__ import absolute_import` line makes it work in Python &ge 2.5.
