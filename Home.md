@@ -5,3 +5,4 @@
 * [[Code Architecture]]
 * [[Installation Notes]]
 * [[Feature Planning]]
+* [[Contributors]]
