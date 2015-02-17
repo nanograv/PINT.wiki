@@ -14,6 +14,11 @@ The `TOA` class represents a single time of arrival.  It has the following insta
 * `error` This is the uncertainty in the `mjd` in microseconds (SUGGESTION: this should be an astropy quantity with units)
 * `freq` This is the observatory-centric frequency of the observed TOA in MHz (SUGGESTION: this should be an astropy quantity with units)
 * `flags` This is any number of keyword=value pairs that provided additional metadata for the TOA (e.g. backend=GUPPI, ...)
-* (SUGGESTION TOAs should be able to have a position and velocity specified per TOA instead of an observatory. Perhaps this can be implemented as a special `obs` code.
+* (SUGGESTION TOAs should be able to have a position and velocity specified per TOA instead of an observatory. Perhaps this can be implemented as a special `obs` code.)
 
 ## TOAs Class
+
+This class represents a collection of TOAs. Rather than do this as a collection of `TOA` objects, the information is kept in an [astropy.Table](http://docs.astropy.org/en/stable/table/index.html) for computational efficiency.  A `TOAs` object can be instantiated from TEMPO/Tempo2 'tim' files or from a previously pickled TOAs object. _(Soon it will also be able to be instantiated from a list of TOA objects, but this is not in the master branch yet)_
+
+The instance variables include:
+* `toas` a list of `TOA` objects.  This only exists until the table is created.
