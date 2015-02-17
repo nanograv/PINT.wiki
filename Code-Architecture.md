@@ -1,6 +1,14 @@
 # Treatment of Times
 
+Raw TOA times are assumed to be UTC as measured by an observatory clock, however they are represented as [astropy.Time](http://docs.astropy.org/en/stable/time/index.html) objects, so it _should_ be OK to specify them in different time systems (TAI, TT, TDB).
 
+Time corrections are then applied to obtain some realization of UTC _(is this supposed to be UTC(NIST), UTC(GPS), or what??) in this sense:
+
+`UTC = UTC(obs) + CLOCK_CORRECTION`
+
+From there, TDB is computed from UTC using the time conversions built in to the astropy.Time class, which proceeds via the following flowchart:
+
+![Timescale conversion flowchart](http://docs.astropy.org/en/stable/_images/time_scale_conversion.png)
 
 # Classes for TOAs
 
@@ -11,10 +19,10 @@ Individual arrival times are represented by a `TOA` object, while a collection o
 The `TOA` class represents a single time of arrival.  It has the following instance variables
 * `mjd` This is an [astropy.time](http://docs.astropy.org/en/stable/time/index.html) object representing the arrival time. It is generally the UTC time recorded by an observatory clock, but can be in a different time system in certain cases (such as barycentric arrival times).
 * `obs` This is one of the observatory codes specified in `$PINT/datafiles/observatories.txt`. These represent a location in ITRF coordinates and assume an observatory fixed to the rotation Earth.
-* `error` This is the uncertainty in the `mjd` in microseconds (SUGGESTION: this should be an astropy quantity with units)
-* `freq` This is the observatory-centric frequency of the observed TOA in MHz (SUGGESTION: this should be an astropy quantity with units)
+* `error` This is the uncertainty in the `mjd` in microseconds _(SUGGESTION: this should be an astropy quantity with units)_
+* `freq` This is the observatory-centric frequency of the observed TOA in MHz _(SUGGESTION: this should be an astropy quantity with units)_
 * `flags` This is any number of keyword=value pairs that provided additional metadata for the TOA (e.g. backend=GUPPI, ...)
-* (SUGGESTION TOAs should be able to have a position and velocity specified per TOA instead of an observatory. Perhaps this can be implemented as a special `obs` code.)
+* _(SUGGESTION TOAs should be able to have a position and velocity specified per TOA instead of an observatory. Perhaps this can be implemented as a special `obs` code.)_
 
 ## TOAs Class
 
