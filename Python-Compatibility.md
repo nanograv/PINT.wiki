@@ -9,7 +9,7 @@ The target Python releases are:
 This allows for easier writing of code that is portable between different Python versions.
 The recommended workflow is to write Python 3 code that is compatible with Python 2, rather than vice versa.
 
-## Future
+## "Future"
 A good start for Python 2/3 compatibility is adding the following line at the very top of each Python source:
 ```
 #!python
