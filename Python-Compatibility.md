@@ -1,6 +1,5 @@
 For PINT, we recommend following the [writing portable code](http://astropy.readthedocs.org/en/latest/development/codeguide.html) practices as specified by the Astropy project.
 
-## Python 2/3 compatibility
 The target Python releases are:
 
 - Python 2: 2.6 or older. This allows to make PINT function in "reasonably" old Linux machines
@@ -10,6 +9,7 @@ The target Python releases are:
 This allows for easier writing of code that is portable between different Python versions.
 The recommended workflow is to write Python 3 code that is compatible with Python 2, rather than vice versa.
 
+## Future
 A good start for Python 2/3 compatibility is adding the following line at the very top of each Python source:
 ```
 #!python
@@ -53,3 +53,16 @@ from .parameter import Parameter, MJDParameter
 from .timing_model import TimingModel, MissingParameter
 ```
 This is incompatible with Python 2.6. Adding the `from __future__ import absolute_import` line makes it work in Python 2.5 or newer.
+
+## Libraries
+### Pickle
+`pickle` is called `cPickle` in Python 2 and `pickle` in Python 3. A workaround might be
+```
+#!python
+try:
+    # Python 3
+    import pickle
+except:
+    # Python 2
+    import cPickle as pickle
+```
