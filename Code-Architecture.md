@@ -2,7 +2,7 @@
 
 Raw TOA times are assumed to be UTC as measured by an observatory clock, however they are represented as [astropy.Time](http://docs.astropy.org/en/stable/time/index.html) objects, so it _should_ be OK to specify them in different time systems (TAI, TT, TDB).
 
-Time corrections are then applied to obtain some realization of UTC _(is this supposed to be UTC(NIST), UTC(GPS), or what??) in this sense:
+Time corrections are then applied to obtain some realization of UTC _(is this supposed to be UTC(NIST), UTC(GPS), or what??)_ in this sense:
 
 `UTC = UTC(obs) + CLOCK_CORRECTION`
 
