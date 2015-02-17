@@ -1,7 +1,18 @@
+# Treatment of Times
+
+
+
 # Classes for TOAs
 
 Individual arrival times are represented by a `TOA` object, while a collection of them are represented by the `TOAs` object.  `TOA` objects are generally only transitory, since most of the useful functionality for computing with TOAs is implements in the collective `TOAs` class
 
 ## TOA Class
+
+The `TOA` class represents a single time of arrival.  It has the following instance variables
+* `mjd` This is an [astropy.time](http://docs.astropy.org/en/stable/time/index.html) object representing the arrival time. It is generally the UTC time recorded by an observatory clock, but can be in a different time system in certain cases (such as barycentric arrival times).
+* `obs` 
+* `error`
+* `freq`
+* `flags`
 
 ## TOAs Class
