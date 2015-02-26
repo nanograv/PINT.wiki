@@ -1,3 +1,8 @@
+* Set up auto-download of PySPICE into the PINT directory to make it as easy to install as possible and remove the need to put the absolute path the PySPICE in the setup.py
+ * An alternative is to explore the [jplephem](https://github.com/brandon-rhodes/python-jplephem) package as an alternative to PySPICE
+
+* (PaulD) Look at refactoring the TOAs class to more cleanly separate things like reading files and applying clock corrections from the core table of TOAs.
+
 * Add capability to generate TEMPO-style polyco.dat files
 
 * (paulr) Add capability to make TOAs from photon data (e.g. from Fermi or X-ray telescopes)
