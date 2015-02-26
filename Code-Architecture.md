@@ -1,4 +1,6 @@
 # Framework Structure 
+
+PINT has four basic classes: TOAs Class, Timing Model Class, Residual Class, and Fitter Class. The connection is showed in the figure below.
 ![PINT framework structure](https://github.com/luojing1211/PINTplots/blob/master/pint_banff_2014.001.jpg?raw=true)
 # Treatment of Times
 
