@@ -1,3 +1,5 @@
+# Framework Structure 
+![PINT framework structure](https://github.com/luojing1211/PINTplots/blob/master/pint_banff_2014.001.jpg?raw=true)
 # Treatment of Times
 
 Raw TOA times are assumed to be UTC as measured by an observatory clock, however they are represented as [astropy.Time](http://docs.astropy.org/en/stable/time/index.html) objects, so it _should_ be OK to specify them in different time systems (TAI, TT, TDB).
