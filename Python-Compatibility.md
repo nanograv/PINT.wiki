@@ -16,7 +16,7 @@ A good start for Python 2/3 compatibility is adding the following line at the ve
 from __future__ import (print_function, division, unicode_literals,
                         absolute_import)
 ``` 
-This will allow to write Python 2 code with part of the new syntax introduced by Python 3, making the code automatically compatible with the two versions.
+This will allow to make the new syntax introduced by Python 3 work also on Python 2, making the code automatically compatible with the two versions.
 
 ### Division
 While in Python 2 the division between two integers is always the integer part of the result (4/3 = 1), in Python 3 this has changed and now division correctly returns a float if required (4/3=1.33333...). Adding `division` to the `__future__` imports makes division work this way also in Python 2. To execute an integer division, the operation is now `a//b`.
