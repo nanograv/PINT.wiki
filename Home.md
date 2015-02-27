@@ -5,4 +5,5 @@
 * [[Code Architecture]]
 * [[Installation Notes]]
 * [[Feature Planning]]
+* [[Git Workflow]]
 * [[Contributors]]
