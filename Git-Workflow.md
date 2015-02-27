@@ -2,8 +2,8 @@ The basic git workflow is that developers should fork the repository and develop
 
 ### Set up forked repository
 * Fork the nanograv/PINT repository with the github web interface and check it out to your local machine with `git clone`
-* Set up upstream tracking of the main repo with this command:
- * `git remote add upstream https://github.com/nanograv/PINT.git`
+* Set up upstream tracking of the main repo with this command (the upstream repo will be called `nanograv`):
+ * `git remote add nanograv https://github.com/nanograv/PINT.git`
 
 ### Add a feature branch
 * `git branch my_feature`
@@ -14,10 +14,10 @@ The basic git workflow is that developers should fork the repository and develop
 * `git push -u origin my_feature`
 * At this point,  you can do a pull request
 
-### To update local master with upstream (nanograv/master)
-* `git fetch upstream`
+### To update local master with nanograv/master
+* `git fetch nanograv`
 * `git checkout master`
-* `git merge upstream/master`
+* `git merge nanograv/master`
 
 QUESTION: Is is safe to then rebase your feature branch onto your local master?
 
