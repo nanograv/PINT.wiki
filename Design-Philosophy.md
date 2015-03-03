@@ -15,3 +15,4 @@
 * Code independence from TEMPO and TEMPO2
 * Use of defined constants
 * Unit tests
+* Explicit references to literature for equations in the code, wherever possible
