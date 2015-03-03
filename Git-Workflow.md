@@ -1,4 +1,4 @@
-The basic git workflow is that developers should fork the repository and develop in feature branches, then send pull requests to the main nanograv/PINT github repository.  Some useful commands for doing that are documented here.
+The basic git workflow is that developers should fork the repository and develop in feature branches, then send pull requests to the main nanograv/PINT github repository.  This works best if your feature branches are kept relatively small and are deleted after a pull request, as described below.
 
 ### Set up forked repository
 * Fork the nanograv/PINT repository with the github web interface and check it out to your local machine with `git clone`
