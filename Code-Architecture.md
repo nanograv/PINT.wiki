@@ -23,8 +23,8 @@ Individual arrival times are represented by a `TOA` object, while a collection o
 The `TOA` class represents a single time of arrival.  It has the following instance variables
 * `mjd` This is an [astropy.time](http://docs.astropy.org/en/stable/time/index.html) object representing the arrival time. It is generally the UTC time recorded by an observatory clock, but can be in a different time system in certain cases (such as barycentric arrival times).
 * `obs` This is one of the observatory codes specified in `$PINT/datafiles/observatories.txt`. These represent a location in ITRF coordinates and assume an observatory fixed to the rotation Earth.
-* `error` This is the uncertainty in the `mjd` in microseconds _(SUGGESTION: this should be an astropy quantity with units)_
-* `freq` This is the observatory-centric frequency of the observed TOA in MHz _(SUGGESTION: this should be an astropy quantity with units)_
+* `error` This is the uncertainty in the `mjd` as an astropy Quantity with units (typically microseconds)
+* `freq` This is the observatory-centric frequency of the observed TOA as an astropy Quantity with units (typically in MHz)
 * `flags` This is any number of keyword=value pairs that provided additional metadata for the TOA (e.g. backend=GUPPI, ...)
 * _(SUGGESTION TOAs should be able to have a position and velocity specified per TOA instead of an observatory. Perhaps this can be implemented as a special `obs` code.)_
 
