@@ -16,12 +16,13 @@ The basic git workflow is that developers should fork the repository and develop
 * [edit files]
  * Note that while you are editing your feature, it is best _not_ to push your feature branch up to github
 * `git commit` # Make sure you use useful commit messages.
-* Repeat
+* Repeat, keeping each commit as a relatively small and atomic change, in case individual commits need to be adjusted or rejected by the maintainer during the merge process.
+* Do _not_ commit local changes to setup.py.  Stash those if needed.
 
 ### When you are ready to merge your changes with nanograv/PINT
 * First, make _sure_ that the test suite `run-tests.sh` runs without error. Fix any issues
 * Update your master with nanograv/master as described above
-* Rebase your feature onto the master, and resolve any conflicts.  This way the person contributing a feature is responsible for making sure it works with the main branch.
+* Rebase your feature onto the master, and resolve any conflicts.  This way the person contributing a feature is responsible for making sure it works with the main branch.  If, as recommended, you have not pushed your branch to github, this all happens locally and will result in a nice linear commit history.
  * `git checkout my_feature`
  * `git rebase master`
 * Edit the CHANGELOG to briefly describe new features or API changes included in your branch
