@@ -17,7 +17,7 @@ The basic git workflow is that developers should fork the repository and develop
  * Note that while you are editing your feature, it is best _not_ to push your feature branch up to github
 * `git commit` # Make sure you use useful commit messages.
 * Repeat, keeping each commit as a relatively small and atomic change, in case individual commits need to be adjusted or rejected by the maintainer during the merge process.
-* Do _not_ commit local changes to setup.py.  Stash those if needed.
+* Do _not_ commit local (i.e. user-specific) changes to setup.py.  Stash those if needed.
 
 ### When you are ready to merge your changes with nanograv/PINT
 * First, make _sure_ that the test suite `run-tests.sh` runs without error. Fix any issues
