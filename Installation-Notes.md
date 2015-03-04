@@ -1,7 +1,7 @@
 # Required packages/libraries
 
 * numpy (what version? 1.9 or later?)
-* astropy (latest development version from git): 
+* astropy (At least v 1.0, but likely also the latest development version from git): 
  * http://github.com/astropy/astropy
  * Note that astropy now contains ERFA bindings, so we do not need to install it separately.
 * PySPICE (Python interface to [JPL Spice Toolkit](http://naif.jpl.nasa.gov/naif/toolkit.html))
