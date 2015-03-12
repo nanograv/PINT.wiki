@@ -7,7 +7,6 @@
 
 * (paulr) Add capability to make TOAs from photon data (e.g. from Fermi or X-ray telescopes)
  * Need to decide what TOA.obs should be in this case.  And, each TOA will now have its now 6-vector of posvels
- * The TOAs class needs to be able to be instantiated from a list of TOA objects
 
 * Bugs to fix
  * On a Mac, reading a TOAs pickle file fails.  Fix this and add a test to the test suite.  All other tests that read TOAs should disable using the pickle file.
