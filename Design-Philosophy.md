@@ -4,7 +4,7 @@
 * Heavy use of well-debugged libraries
  * JPL SPICE
  * astropy
- * ERFA (i.e. "freed" version of SOFA)
+ * ERFA (i.e. "freed" version of SOFA, now part of astropy)
  * optimization libraries (scipy, pyMinuit, emcee)
 * GUI will not be required
 * Strong isolation of parts needing extended precision
