@@ -11,6 +11,6 @@ An observatory that is at fixed geocentric coordinates and has a master clock th
 
 * Spacecraft
 
-    Each Spacecraft TOA must have a keyword argument xxxxx specifying the IGRS x,y,z position of the spacecraft when the TOA was recorded. No clock corrections are applied. The 'scale' argument of TOA() is respected so the timescale can be TT or UTC. 
+    Each Spacecraft TOA must have a keyword argument xxxxx specifying the IGRS x,y,z position (basically ECI) of the spacecraft when the TOA was recorded. No clock corrections are applied. The 'scale' argument of TOA() is respected so the timescale can be TT or UTC.  The conversion to TDB will use this position for the topocentric term.  Solar system delay terms will be applied as usual.
 
   _To Do: For interplanetary trajectories, this should also allow SSB x,y,z positions. Also, for a future interplanetary spacecraft, might it be that the best timescale is TCB or TDB rather than an Earth-based TT or UTC?  If so, can you specify the 'scale' as TDB, but still have PINT apply the solar system delays?  This might actually work already._
