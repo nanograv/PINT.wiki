@@ -7,7 +7,9 @@ An observatory that is at fixed geocentric coordinates and has a master clock th
 
 * Geocenter
 
-    The location assigned to each TOA is the Geocenter. The TOA() object respects the 'scale' argument, so any scale is allowed -- typically this will be TT or UTC.  No observatory clock corrections are applied. When converting to TDB, the astropy.Time() object will call DTDB() with the position at the geocenter, which will disable the topocentric part of the TT->TDB correction, leaving only the FB90 delta T.  _This means that whatever code computed the Geocentric TOA is responsible for applying the topocentric term ()._
+    The location assigned to each TOA is the Geocenter. The TOA() object respects the 'scale' argument, so any scale is allowed -- typically this will be TT or UTC.  No observatory clock corrections are applied. When converting to TDB, the astropy.Time() object will call DTDB() with the position at the geocenter, which will disable the topocentric part of the TT->TDB correction, leaving only the FB90 delta T.  _This means that whatever code computed the Geocentric TOA is responsible for applying the topocentric term ().  Actually, if we want to say a time is 'Geocentric' in the TT time scale, does it make the most sense for it to have the topocentric term applied or not?_
+
+    _Fermi-specific update: gtbary tcorrect=geo does NOT apply the topocentric term, so this needs to be done. elsewhere. One way to fix this might be to set the spacecraft location in the Time() object, but then put the geocenter as the 'location' keyword in the TOA() object, since that is used for the other solar system delay terms.  This is definitely a reason to have geocentric TOAs be a special case.  I'll think a little bit about how to implement this._
 
 * Spacecraft
 
