@@ -2,9 +2,9 @@ For PINT, we recommend following the [writing portable code](http://astropy.read
 
 The target Python releases are:
 
-- Python 2: 2.6 or older. This allows to make PINT function in "reasonably" old Linux machines
+- Python 2: 2.6 or newer. This allows to make PINT function in "reasonably" old Linux machines
 
-- Python 3: 3.3 or older.
+- Python 3: 3.3 or newer.
 
 This allows for easier writing of code that is portable between different Python versions.
 The recommended workflow is to write Python 3 code that is compatible with Python 2, rather than vice versa.
@@ -40,19 +40,26 @@ print(a)
 
 `print >>fobj, a` now becomes `print(a, file=fobj)`
 
-### Unicode
+
+### Strings and Unicode
 In Python 3, strings are by default Unicode while in Python 2 they were by default byte strings. By adding the `from __future__ import unicode_literals`, one instates the Python 3 behavior in all Python versions. To specify byte strings, now one has to add a letter `b` in front of the string: `b'This is a byte string'`
 
 [... Add about the use of `str()`, the elimination of `basestring`, and so on]
 
+Format specifications with [the new mini-language](https://docs.python.org/2/library/string.html#formatspec) are encouraged. Example:
+```
+print('Result: {0} # {1}'.format(result, comment))
+```
+From Python 2.7 on, the `0' and `1' above can be omitted (`Result: {} # {}` will produce the same output). Keep in mind, however, that this will not work in Python 2.6.
+
 ### Import
-Since Python 2.7, *relative imports* are allowed. PINT uses them, e.g. in `models/spindown.py`:
+Since Python 2.7, *relative imports* are allowed by default. PINT uses them, e.g. in `models/spindown.py`:
 ```
 #!python
 from .parameter import Parameter, MJDParameter
 from .timing_model import TimingModel, MissingParameter
 ```
-This is incompatible with Python 2.6. Adding the `from __future__ import absolute_import` line makes it work in Python 2.5 or newer.
+This is incompatible out-of-the-box with Python 2.6, but adding the `from __future__ import absolute_import` line makes it work in Python 2.5 or newer.
 
 ## Libraries
 ### Pickle
