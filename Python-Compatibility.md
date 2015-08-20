@@ -50,7 +50,7 @@ Format specifications with [the new mini-language](https://docs.python.org/2/lib
 ```
 print('Result: {0} # {1}'.format(result, comment))
 ```
-From Python 2.7 on, the `0' and `1' above can be omitted (`Result: {} # {}` will produce the same output). Keep in mind, however, that this will not work in Python 2.6.
+From Python 2.7 on, the '0' and '1' above can be omitted (`Result: {} # {}` will produce the same output). Keep in mind, however, that this will not work in Python 2.6.
 
 ### Import
 Since Python 2.7, *relative imports* are allowed by default. PINT uses them, e.g. in `models/spindown.py`:
