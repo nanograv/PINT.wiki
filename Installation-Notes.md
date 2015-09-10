@@ -6,6 +6,7 @@
  * Note that astropy now contains ERFA bindings, so we do not need to install it separately.
 * PySPICE (Python interface to [JPL Spice Toolkit](http://naif.jpl.nasa.gov/naif/toolkit.html))
  * http://github.com/rca/PySPICE
+ * If you have problems with the above "official" version, try this one: http://github.com/drbitboy/PySPICE.git
 * TEMPO (currently required for access to clock correction files)
  * http://tempo.sourceforge.net
 
