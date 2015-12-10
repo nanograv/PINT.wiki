@@ -37,4 +37,10 @@ The instance variables include:
 
 # PINT model classes
 ##Introduction 
+PINT model classes are a set of classes which provide the timing model calculation,majorly time delays,phases and delay derivatives. It is an independent module from TOA class module. All the model classes are subclasses of TimingModel class. 
 
+##Get your model
+The easiest way to get your model is using PINT built in models. If you have a .par file, a type of file provides a set of model parameters. To build your model, just simply do:
+>>>import pint.models.model_builder as mb
+>>>mb.get_model('filename.par')
+It will gives you  
