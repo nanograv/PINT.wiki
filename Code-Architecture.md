@@ -37,13 +37,21 @@ The instance variables include:
 
 # PINT model classes
 ##Introduction 
-PINT model classes are a set of classes which provide the timing model calculation,majorly time delays,phases and delay derivatives. It is an independent module from TOA class module. All the model classes are subclasses of TimingModel class. Each model class should be aiming for calculating one component of the whole pulsar timing model, for example Dispersion Delay or Pulsar Binary Delay. 
+PINT model classes are a set of classes which provide the timing model calculation,majorly time delays,phases and delay derivatives. It is an independent module from TOA class module. All the model components classes are subclasses of TimingModel class. Each model class should be aiming for calculating one component of the whole pulsar timing model, for example Dispersion Delay or Pulsar Binary Delay. 
 
 ##Get your model
-* The easiest way to get your model is using PINT built-in models. If you have a .par file, a type of file provides a set of model parameters. To build your model, just simply do:
+* The easiest way to get your model is using PINT built-in model components. If you have a .par file, a type of file provides a set of model parameters. To build your model, just simply do:
 
 ```
->>>import pint.models.model_builder as mb
->>>my_model = mb.get_model('filename.par')
+[1] import pint.models.model_builder as mb
+[2] my_model = mb.get_model('modelname','filename.par')
 ```
-  It will choose the right model components from the built-in model list and return total timing model as a class  instance.   
+  It will choose the right model components from the built-in list and return the total timing model as a class  instance.   
+
+* Building your own model from built-in components is very straightforward as well. For example if you want a BT binary model with one component from .bt.BT and read .par file from J1955.par:
+```
+[1] from .bt import BT
+[2] mb = model_builder("BT_model")
+[3] mb.add_components(BT)
+[4] psrJ1955 = mb.get_model_instance('J1955.par')
+```
