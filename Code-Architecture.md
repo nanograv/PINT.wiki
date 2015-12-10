@@ -43,8 +43,8 @@ PINT model classes are a set of classes which provide the timing model calculati
 * The easiest way to get your model is using PINT built-in model components. If you have a .par file, a type of file provides a set of model parameters. To build your model, just simply do:
 
 ```
-[1] import pint.models.model_builder as mb
-[2] my_model = mb.get_model('modelname','filename.par')
+[1] import pint.models.model_builder as mbuilder
+[2] my_model = mbuilder.get_model('modelname','filename.par')
 ```
   It will choose the right model components from the built-in list and return the total timing model as a class  instance.   
 
