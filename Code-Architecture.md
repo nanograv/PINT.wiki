@@ -46,5 +46,4 @@ PINT model classes are a set of classes which provide the timing model calculati
 >>>import pint.models.model_builder as mb
 >>>my_model = mb.get_model('filename.par')
 ```
-  It will choose the right model components from the built-in model list and return total timing model as a class  
-  instance.   
+  It will choose the right model components from the built-in model list and return total timing model as a class  instance.   
