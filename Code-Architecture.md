@@ -61,5 +61,6 @@ A model component is a subclass of TimingModel, which is defined in the file pin
 1. Declare component class  
 ```
 [1]from pint.models.timing_model import TimingModel
-[2]class ComponentName(TimingModel):
-       def __init__(self):    
+[2]class MyComponent(TimingModel):   # Define MyComponent as a subclass of Timingmodel
+       def __init__(self,arg):  
+               
