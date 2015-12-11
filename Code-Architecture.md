@@ -48,7 +48,7 @@ PINT model classes are a set of classes which provide the timing model calculati
 ```
   It will choose the right model components from the built-in list and return the total timing model as a class  instance.   
 
-* Building your own model from built-in components is very straightforward as well. For example if you want a BT binary model with one component from .bt.BT and read .par file from J1955.par:
+* Building your own model from built-in components is very straightforward as well. For example if you want a BT binary model with one component from pint.models.bt.BT and read .par file from J1955.par:
 ```
 [1] from .bt import BT
 [2] mb = model_builder("BT_model")
