@@ -56,7 +56,8 @@ PINT model classes are a set of classes which provide the timing model calculati
 [4] psrJ1955 = mb.get_model_instance('J1955.par')
 ```
 # Build your own model components
-A model component is a subclass of TimingModel, which is defined in the file pint.models.timing_model.py. In other words, it is based on TimingModel class and uses TimingModel class's attributions. To allow pint interact with your model component, the procedure has to be followed. 
+A model component is a subclass of TimingModel, which is defined in the file pint.models.timing_model.py. In other words, it is based on TimingModel class and uses TimingModel class's attributions. To allow pint interact with your model component, the procedure has to be followed.
+ 
 1. Declare component class  
 ```
 [1]from pint.models.timing_model import TimingModel
