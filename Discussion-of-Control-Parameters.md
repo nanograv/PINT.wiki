@@ -37,6 +37,7 @@ This page is to use in brainstorming how to handle control parameters in PINT.  
  * START/FINISH (if they don't have a '1' appended)
  * TRES
  * NTOA
+ * CHI2R
 
 * Parameters in the .par file that affect how the model is defined, but aren't model parameters
  * BINARY
