@@ -4,18 +4,47 @@ This page is to use in brainstorming how to handle control parameters in PINT.  
  * JUMP
 
 * Parameters in the .tim file that affect the fitter
- * MODE
+ * MODE (only in deprecated TEMPO usage)
+ * PHASE
 
 * Parameters that affect TOAs in .tim files.  These affect only TOAs and do not need to be considered by the model or fitter.
  * EQUAD
  * EFAC
+ * GLOBAL_EFAC
  * EMIN
  * EMAX
+ * EFLOOR
+ * T2EFAC
+ * T2EQUAD
+ * INFO
+ * END
+ * INCLUDE
+ * SKIP/NOSKIP
+ * FMIN
+ * FMAX
+ * TIME
+ * SIGMA
+ * TRACK (deprecated in .tim files, I believe)
+
+* Parameters in the .par file that affect how TOAs are interpreted or converted
+ * EPHEM
+ * EPHVER
+ * CLK
+ * T2CMETHOD
 
 * Parameters in the .par file that are really just informational output
  * START/FINISH (if they don't have a '1' appended)
+ * TRES
+
+* Parameters in the .par file that affect how the model is defined, but aren't model parameters
+ * BINARY
+ * UNITS (or should this be in a different category?)
 
 * Parameters in the .par file that affect the operation of the fitter
  * NITS
+ * MODE
  * RNAMP
  * START/FINISH (if they are activated with a '1' appended)
+ * TRACK
+ * DIALATEFREQ
+ * PLANET_SHAPIRO
