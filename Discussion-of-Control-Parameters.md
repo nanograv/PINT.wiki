@@ -31,20 +31,27 @@ This page is to use in brainstorming how to handle control parameters in PINT.  
  * EPHVER
  * CLK
  * T2CMETHOD
+ * TIMEEPH
 
 * Parameters in the .par file that are really just informational output
  * START/FINISH (if they don't have a '1' appended)
  * TRES
+ * NTOA
 
 * Parameters in the .par file that affect how the model is defined, but aren't model parameters
  * BINARY
  * UNITS (or should this be in a different category?)
 
-* Parameters in the .par file that affect the operation of the fitter
+* Parameters in the .par file that affect the operation of the fitter (or how the model is computed)
  * NITS
  * MODE
- * RNAMP
+ * ECORR
+ * SOLARN0
+ * ECL
+ * RNAMP/RNIDX (you might consider these 'model' parameters, but since they aren't part of a deterministic model but something that the fitter must use, I'm putting them here)
  * START/FINISH (if they are activated with a '1' appended)
  * TRACK
  * DIALATEFREQ
  * PLANET_SHAPIRO
+ * CORRECT_TROPOSPHERE
+ * JUMP
