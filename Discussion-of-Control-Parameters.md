@@ -15,6 +15,7 @@ This page is to use in brainstorming how to handle control parameters in PINT.  
     * SKIP/NOSKIP
     * FMIN
     * FMAX
+    * PHA1, PHA2 (requires information from timing model)
  * Parameters that change TOA values:
     * TIME
     * PHASE (requires information from timing model)
@@ -47,7 +48,7 @@ This page is to use in brainstorming how to handle control parameters in PINT.  
  * UNITS
  * EPHVER (but we should try to deprecate this)
  * COORD
- * SOLARN0 (note this could be a "fittable" parameter)
+ * SOLARN0 (note this could be made a "fittable" model parameter)
  * ECL
  * TZRMJD, TZRSITE, TZRFRQ (set phase=0 point)
  * PLANET_SHAPIRO
@@ -55,6 +56,7 @@ This page is to use in brainstorming how to handle control parameters in PINT.  
 
 * Parameters in the .par file that affect the operation of the fitter:
  * NITS
+ * GAIN
  * MODE
  * START/FINISH (if they are activated with a '1' appended)
  * TRACK (not sure where this belongs)
