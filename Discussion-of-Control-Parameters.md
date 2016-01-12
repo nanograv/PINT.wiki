@@ -9,7 +9,7 @@ This page is to use in brainstorming how to handle control parameters in PINT.  
 * Parameters that affect TOAs in .tim files.  These affect only TOAs and do not need to be considered by the model or fitter.
  * Paramaters that control TOA selection:
     * EMAX
-    * EMIN (only in tempo2 usage)
+    * EMIN (tempo2 usage)
     * END
     * INCLUDE
     * SKIP/NOSKIP
@@ -42,6 +42,7 @@ This page is to use in brainstorming how to handle control parameters in PINT.  
  * TRES
  * NTOA
  * CHI2R
+ * DMXF1_nnnn, DMXF2_nnnn
 
 * Parameters in the .par file that affect how the model is defined, but aren't model parameters
  * BINARY
@@ -50,7 +51,7 @@ This page is to use in brainstorming how to handle control parameters in PINT.  
  * COORD
  * SOLARN0 (note this could be made a "fittable" model parameter)
  * ECL
- * TZRMJD, TZRSITE, TZRFRQ (set phase=0 point)
+ * TZRMJD, TZRSITE, TZRFRQ (define phase=0 point)
  * PLANET_SHAPIRO
  * CORRECT_TROPOSPHERE
 
