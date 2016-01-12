@@ -35,7 +35,7 @@ This page is to use in brainstorming how to handle control parameters in PINT.  
  * CLK
  * T2CMETHOD
  * TIMEEPH
- * DIALATEFREQ
+ * DILATEFREQ
 
 * Parameters in the .par file that are really just informational output
  * START/FINISH (if they don't have a '1' appended)
@@ -62,7 +62,7 @@ This page is to use in brainstorming how to handle control parameters in PINT.  
  * START/FINISH (if they are activated with a '1' appended)
  * TRACK (not sure where this belongs)
 
-Noise model parameters in par file:
+* Noise model parameters in par file:
  * ECORR
  * RNAMP/RNIDX
  * T2EQUAD
