@@ -8,26 +8,26 @@ This page is to use in brainstorming how to handle control parameters in PINT.  
 
 * Parameters that affect TOAs in .tim files.  These affect only TOAs and do not need to be considered by the model or fitter.
  * Paramaters that control TOA selection:
-  * EMAX
-  * EMIN (only in tempo2 usage)
-  * END
-  * INCLUDE
-  * SKIP/NOSKIP
-  * FMIN
-  * FMAX
+    * EMAX
+    * EMIN (only in tempo2 usage)
+    * END
+    * INCLUDE
+    * SKIP/NOSKIP
+    * FMIN
+    * FMAX
  * Parameters that change TOA values:
-  * TIME
-  * PHASE (requires information from timing model)
-  * EQUAD
-  * EFAC
-  * GLOBAL_EFAC
-  * EMIN (tempo usage) / EFLOOR
-  * T2EFAC
-  * T2EQUAD
-  * SIGMA
+    * TIME
+    * PHASE (requires information from timing model)
+    * EQUAD
+    * EFAC
+    * GLOBAL_EFAC
+    * EMIN (tempo usage) / EFLOOR
+    * T2EFAC
+    * T2EQUAD
+    * SIGMA
  * Others:
-  * INFO (we probably don't need to implement this)
-  * TRACK (deprecated in .tim files, I believe)
+    * INFO (we probably don't need to implement this)
+    * TRACK (deprecated in .tim files, I believe)
 
 * Parameters in the .par file that affect how TOAs are interpreted or converted
  * EPHEM
