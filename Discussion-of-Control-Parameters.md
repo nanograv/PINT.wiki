@@ -5,33 +5,36 @@ This page is to use in brainstorming how to handle control parameters in PINT.  
 
 * Parameters in the .tim file that affect the fitter
  * MODE (only in deprecated TEMPO usage)
- * PHASE
 
 * Parameters that affect TOAs in .tim files.  These affect only TOAs and do not need to be considered by the model or fitter.
- * EQUAD
- * EFAC
- * GLOBAL_EFAC
- * EMIN
- * EMAX
- * EFLOOR
- * T2EFAC
- * T2EQUAD
- * INFO
- * END
- * INCLUDE
- * SKIP/NOSKIP
- * FMIN
- * FMAX
- * TIME
- * SIGMA
- * TRACK (deprecated in .tim files, I believe)
+ * Paramaters that control TOA selection:
+  * EMAX
+  * EMIN (only in tempo2 usage)
+  * END
+  * INCLUDE
+  * SKIP/NOSKIP
+  * FMIN
+  * FMAX
+ * Parameters that change TOA values:
+  * TIME
+  * PHASE (requires information from timing model)
+  * EQUAD
+  * EFAC
+  * GLOBAL_EFAC
+  * EMIN (tempo usage) / EFLOOR
+  * T2EFAC
+  * T2EQUAD
+  * SIGMA
+ * Others:
+  * INFO (we probably don't need to implement this)
+  * TRACK (deprecated in .tim files, I believe)
 
 * Parameters in the .par file that affect how TOAs are interpreted or converted
  * EPHEM
- * EPHVER
  * CLK
  * T2CMETHOD
  * TIMEEPH
+ * DIALATEFREQ
 
 * Parameters in the .par file that are really just informational output
  * START/FINISH (if they don't have a '1' appended)
@@ -41,18 +44,23 @@ This page is to use in brainstorming how to handle control parameters in PINT.  
 
 * Parameters in the .par file that affect how the model is defined, but aren't model parameters
  * BINARY
- * UNITS (or should this be in a different category?)
-
-* Parameters in the .par file that affect the operation of the fitter (or how the model is computed)
- * NITS
- * MODE
- * ECORR
- * SOLARN0
+ * UNITS
+ * EPHVER (but we should try to deprecate this)
+ * COORD
+ * SOLARN0 (note this could be a "fittable" parameter)
  * ECL
- * RNAMP/RNIDX (you might consider these 'model' parameters, but since they aren't part of a deterministic model but something that the fitter must use, I'm putting them here)
- * START/FINISH (if they are activated with a '1' appended)
- * TRACK
- * DIALATEFREQ
+ * TZRMJD, TZRSITE, TZRFRQ (set phase=0 point)
  * PLANET_SHAPIRO
  * CORRECT_TROPOSPHERE
- * JUMP
+
+* Parameters in the .par file that affect the operation of the fitter:
+ * NITS
+ * MODE
+ * START/FINISH (if they are activated with a '1' appended)
+ * TRACK (not sure where this belongs)
+
+Noise model parameters in par file:
+ * ECORR
+ * RNAMP/RNIDX
+ * T2EQUAD
+ * T2EFAC
