@@ -70,5 +70,10 @@ A model component is a subclass of TimingModel, which is defined in the file pin
            commands 
            # Commands for initializing MyComponent class 
 ```
-# Current Model components and their requirements and provides
+# Current Model components
+* Astrometry
+* Solar System Shapiro 
+* Dispersion
+* Frequency Dependent 
+* Pulsar Binary  
          
