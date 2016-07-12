@@ -71,12 +71,38 @@ A model component is a subclass of TimingModel, which is defined in the file pin
            # Commands for initializing MyComponent class 
 ```
 # Current Model components
-* Astrometry
-      Requires: 
-      Provides:
+* Astrometry 
+      - Requires: 
+          - Observatory TOAs in TDB time scale
+      - Provides: 
+          - Observatory Position and Velocity relative to pulsar
+          - Roemer Delay 
+          - Parallax Delay
+          - Solar System Barycenter TOAs
+          - Solar System Barycenter frequency 
 * Solar System Shapiro 
+     - Requires:
+        - Observatory TOAs in TDB time scale
+     - Provides:
+        - Solar System Shapiro delay
 * Dispersion
+     - Requires:
+        - Solar System Barycenter frequency 
+     - Provides: 
+        - Infinite frequency time delay
+     - Inheritance:
+        - DMX model 
 * Frequency Dependent 
+     - Requires:
+        - Pulsar emission TOA
+     - Provides:
+        - Frequency Dependent delay
 * Pulsar Binary 
+     - Requires:
+        - Solar System Barycenter TOAs
+        - TOAs at infinite frequency 
+     - Provides:
+        - Frequency Dependent delay
 * Jump 
+    -
          
