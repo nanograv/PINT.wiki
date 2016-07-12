@@ -102,7 +102,13 @@ A model component is a subclass of TimingModel, which is defined in the file pin
         - Solar System Barycenter TOAs
         - TOAs at infinite frequency 
      - Provides:
-        - Frequency Dependent delay
+        - Binary delay
+        - Pulse emission time
+     - Inheritance:
+        - BT model
+        - DD model
 * Jump 
-    -
-         
+     - Requires:
+        - Not fixed
+     - Provides:
+        - Extra delay of phase
