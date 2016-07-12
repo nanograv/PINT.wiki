@@ -69,4 +69,6 @@ A model component is a subclass of TimingModel, which is defined in the file pin
            # Initialize the base class, TimingModel, attributions
            commands 
            # Commands for initializing MyComponent class 
-               
+```
+2. Current Model components and their requirements and provides
+         
