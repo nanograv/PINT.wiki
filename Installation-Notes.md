@@ -1,12 +1,15 @@
 # Required packages/libraries
 
 * numpy (what version? 1.9 or later?)
-* astropy (At least v 1.0, but likely also the latest development version from git): 
+* astropy (At least v 1.2)
  * http://github.com/astropy/astropy
  * Note that astropy now contains ERFA bindings, so we do not need to install it separately.
-* PySPICE (Python interface to [JPL Spice Toolkit](http://naif.jpl.nasa.gov/naif/toolkit.html))
- * http://github.com/rca/PySPICE
- * If you have problems with the above "official" version, try this one: http://github.com/drbitboy/PySPICE.git
+* jplephem (At leaset v 2.5)
+ * https://pypi.python.org/pypi/jplephem
+* PINT do not require PySPICE any more. 
+ * <del>PySPICE (Python interface to [JPL Spice Toolkit](http://naif.jpl.nasa.gov/naif/toolkit.html))
+ * <del>http://github.com/rca/PySPICE
+ * <del>If you have problems with the above "official" version, try this one: http://github.com/drbitboy/PySPICE.git
 * TEMPO (currently required for access to clock correction files)
  * http://tempo.sourceforge.net
 
