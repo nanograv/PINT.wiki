@@ -6,7 +6,7 @@
  * Note that astropy now contains ERFA bindings, so we do not need to install it separately.
 * jplephem (At leaset v 2.5)
  * https://pypi.python.org/pypi/jplephem
-* PINT do not require PySPICE any more. 
+* PINT does not require PySPICE any more. 
  * <del>PySPICE (Python interface to [JPL Spice Toolkit](http://naif.jpl.nasa.gov/naif/toolkit.html))
  * <del>http://github.com/rca/PySPICE
  * <del>If you have problems with the above "official" version, try this one: http://github.com/drbitboy/PySPICE.git
