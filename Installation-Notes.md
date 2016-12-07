@@ -2,7 +2,7 @@
 
 * Python 2.7 or later, or 3.5 or later
 
-* To get the prerequisites, you can do the following:
+* To get the prerequisites, you can do the following (or the equivalent for your package manager, e.g. MacPorts):
  * `pip install numpy scipy astropy jplephem pytest nose`
 * or install the following manually:
  * numpy (1.9 or later) http://www.numpy.org
