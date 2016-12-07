@@ -3,7 +3,7 @@
 * Python 2.7 or later, or 3.5 or later
 
 * To get the prerequisites, you can do the following:
- * `pip install numpy scipy astropy pytest jplephem`
+ * `pip install numpy scipy astropy jplephem pytest nose`
 * or install the following manually:
  * numpy (1.9 or later) http://www.numpy.org
  * astropy (1.2 or later) http://github.com/astropy/astropy
