@@ -24,9 +24,16 @@
 
 # Installation
 
-Currently, the installation for development is done in place, with the following command:
+There are two ways to install PINT. Normal users should just use the following command to install PINT for their own use (remove --user if you want to install in your systemwide python site-packages):
+
+`python setup.py install --user`
+
+Developers may want to build PINT in place, so they can see the effect of changes without having to re-install. In this case they will need to make sure that the top level directory (e.g. PINT) and PINT/pint are in their PYTHONPATH environment variable:
 
 `python setup.py build_ext --inplace`
+
+For csh/tcsh:
+`setenv PYTHONPATH ${cwd}:${cwd}/pint:$PYTHONPATH`
 
 # Data files
 
