@@ -2,15 +2,13 @@
 
 * Python 2.7 or later, or 3.5 or later
 
-* Shortcut:
-`pip install numpy scipy astropy pytest jplephem`
+* To get the prerequisites, you can do the following:
+ * `pip install numpy scipy astropy pytest jplephem`
+* or install the following manually:
+ * numpy (1.9 or later) http://www.numpy.org
+ * astropy (1.2 or later) http://github.com/astropy/astropy
+ * jplephem (2.5 or later) https://pypi.python.org/pypi/jplephem
 
-* numpy (1.9 or later)
-* astropy (1.2 or later)
- * http://github.com/astropy/astropy
- * Note that astropy now contains ERFA bindings, so we do not need to install it separately.
-* jplephem (At leaset v 2.5)
- * https://pypi.python.org/pypi/jplephem
 * TEMPO (currently required for access to clock correction files)
  * http://tempo.sourceforge.net
 
