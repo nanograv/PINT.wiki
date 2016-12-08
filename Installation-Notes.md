@@ -3,13 +3,14 @@
 * Python 2.7 or later, or 3.5 or later
 
 * To get the prerequisites, you can do the following (or the equivalent for your package manager):
- * PIP: `pip install numpy scipy astropy jplephem pytest cython`
- * MacPorts: `port install py27-numpy py27-scipy py27-astropy py27-pytest py27-cython` (and install jplephem manually)
+ * PIP: `pip install numpy scipy astropy jplephem pytest cython astropy-helpers`
+ * MacPorts: `port install py27-numpy py27-scipy py27-astropy py27-pytest py27-cython` (and install jplephem and astropy_helpers manually)
 * or install the following manually:
  * numpy (1.9 or later) http://www.numpy.org
  * astropy (1.2 or later) http://github.com/astropy/astropy
  * jplephem (2.5 or later) https://pypi.python.org/pypi/jplephem
  * cython
+ * astropy_helpers https://pypi.org/project/astropy-helpers/
 
 * TEMPO (currently required for access to clock correction files)
  * http://tempo.sourceforge.net
@@ -47,4 +48,3 @@ PINT also requires observatory clock correction data; these are currently read f
 After installing, while in the same directory run the following command:
 
 `./run-tests.sh`
-
