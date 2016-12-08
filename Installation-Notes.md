@@ -2,12 +2,14 @@
 
 * Python 2.7 or later, or 3.5 or later
 
-* To get the prerequisites, you can do the following (or the equivalent for your package manager, e.g. MacPorts):
- * `pip install numpy scipy astropy jplephem pytest nose`
+* To get the prerequisites, you can do the following (or the equivalent for your package manager):
+ * PIP: `pip install numpy scipy astropy jplephem pytest cython`
+ * MacPorts: `port install py27-numpy py27-scipy py27-astropy py27-pytest py27-cython` (and install jplephem manually)
 * or install the following manually:
  * numpy (1.9 or later) http://www.numpy.org
  * astropy (1.2 or later) http://github.com/astropy/astropy
  * jplephem (2.5 or later) https://pypi.python.org/pypi/jplephem
+ * cython
 
 * TEMPO (currently required for access to clock correction files)
  * http://tempo.sourceforge.net
