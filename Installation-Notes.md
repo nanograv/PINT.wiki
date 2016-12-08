@@ -15,11 +15,9 @@
 * TEMPO (currently required for access to clock correction files)
  * http://tempo.sourceforge.net
 
-# Additional packages/libraries for developers
+# Additional useful packages/libraries for developers
 
-* pylint
-* nosetests
-* sphinx
+* sphinx (to build the documentation)
 * coverage
 * tempo2
 * tempo_utils
