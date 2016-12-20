@@ -3,7 +3,7 @@
 * Mostly written in python
 * Heavy use of well-debugged libraries
  * JPL SPICE
- * astropy
+ * astropy, including use of quantities with units throughout the code
  * ERFA (i.e. "freed" version of SOFA, now part of astropy)
  * optimization libraries (scipy, pyMinuit, emcee)
 * GUI will not be required
