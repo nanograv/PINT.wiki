@@ -8,4 +8,5 @@
 * [[Code Architecture]]
 * [[Feature Planning]]
 * [[Git Workflow]]
+* [[Tagging PINT Versions]]
 * [[Contributors]]
