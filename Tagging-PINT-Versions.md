@@ -1,6 +1,6 @@
 The current version string is stored in `pint/_version.py` and is available as `pint.__version__` 
 
-PINT uses MAJOR.MINOR.PATCH versioning inspired by, but not strictly following [Semantic Versioning](http://semver.org).
+PINT uses MAJOR.MINOR.PATCH versioning inspired by, but not strictly following, [Semantic Versioning](http://semver.org).
 
 To create a new tagged version of PINT (assuming you are going from  0.5.0 to 0.5.1):
 * First make sure you are on the PINT master branch in the nanograv/PINT repository and your working copy is clean (`git status`)
