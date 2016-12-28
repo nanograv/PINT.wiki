@@ -11,3 +11,4 @@ To create a new tagged version of PINT (assuming you are going from  0.5.0 to 0.
 * `git push origin`
 * `git push origin --tags`
 
+Note also that `pint.__commit__` contains the git commit hash of the installed version (this is updated when setup.py is run).
