@@ -4,7 +4,7 @@ PINT uses MAJOR.MINOR.PATCH versioning inspired by, but not strictly following, 
 
 To create a new tagged version of PINT (assuming you are going from  0.5.0 to 0.5.1):
 * First make sure you are on the PINT master branch in the nanograv/PINT repository and your working copy is clean (`git status`)
-* Update `pint/_version.py` to the `string __version__ = '0.5.1' `
+* Update `pint/_version.py` to the string `__version__ = '0.5.1' `
 * Update CHANGELOG describing the changes since the last version
 * Commit that version
 * `git push origin`
