@@ -7,7 +7,7 @@
  * MacPorts: `port install py27-numpy py27-scipy py27-astropy py27-pytest py27-cython` (and install jplephem and astropy_helpers manually)
 * or install the following manually:
  * numpy (1.9 or later) http://www.numpy.org
- * astropy (1.2 or later) http://github.com/astropy/astropy
+ * astropy (1.3 or later) http://github.com/astropy/astropy
  * jplephem (2.5 or later) https://pypi.python.org/pypi/jplephem
  * cython
  * astropy_helpers https://pypi.org/project/astropy-helpers/
