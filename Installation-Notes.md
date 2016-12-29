@@ -47,6 +47,25 @@ PINT requires detailed ephemerides for the Solar System motion and for the Earth
 PINT also requires observatory clock correction data; these are currently read from the clock correction database of an installed copy of TEMPO (which it locates using the TEMPO environment variable; see below).
 
 # Running Tests
-After installing, while in the same directory run the following command:
 
-`./run-tests.sh`
+After installing, to test your installed version:
+```
+cd tests
+./run-tests.sh
+```
+
+Or, if you want to test the local copy in-place, be in the top level directory:
+
+```
+./run-tests.sh
+```
+
+# Build the documentation
+
+The following commands will build HTML and PDF versions of the documentation:
+
+```
+cd doc
+make html
+make latexpdf
+```
