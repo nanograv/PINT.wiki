@@ -57,7 +57,7 @@ cd tests
 Or, if you want to test the local copy in-place, be in the top level directory:
 
 ```
-./run-tests.sh
+./run-tests-local.sh
 ```
 
 # Build the documentation
