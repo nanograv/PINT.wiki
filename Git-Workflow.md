@@ -19,15 +19,21 @@ The basic git workflow is that developers should fork the repository and develop
 * Do _not_ commit local (i.e. user-specific) changes to setup.py.  Stash those if needed.
 
 ### When you are ready to merge your changes with nanograv/PINT
-* First, make _sure_ that the test suite `run-tests.sh` runs without error. Fix any issues
+* Build the package in-place: `python setup.py build_ext --inplace`
+* First, make _sure_ that the test suite `run-tests-local.sh` runs without error. Fix any issues.
+* Make sure to check the coverage report (view `tests/datafile/coverage/index.html`). Your new code should be covered by tests!
 * Update your master with nanograv/master as described above
 * Rebase your feature onto the master, and resolve any conflicts.  This way the person contributing a feature is responsible for making sure it works with the main branch.  If, as recommended, you have not pushed your branch to github, this all happens locally and will result in a nice linear commit history.
  * `git checkout my_feature`
  * `git rebase master`
+* If you have pushed your feature branch earlier, then it may not be good to rebase, so just merge it:
+ * `git checkout my_feature`
+ * `git merge nanograv/master`
 * Edit the CHANGELOG to briefly describe new features or API changes included in your branch
 * Then push to github and set the local and remote branches to track one another
 * `git push -u origin my_feature`
 * At this point,  you can do a pull request
+* Travis-ci will automatically run on the PR and you will be able to see the status of the build
 * If any changes are requested by the nanograv maintainer, make additional commits and `git push`. These will get added to the pull request
 * When the pull request is merged by the maintainer, delete your feature branch locally and on github
  * `git branch -d my_feature`
