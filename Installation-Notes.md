@@ -40,6 +40,8 @@ Developers may want to build PINT in place, so they can see the effect of change
 For csh/tcsh:
 `setenv PYTHONPATH ${cwd}:${cwd}/pint:$PYTHONPATH`
 
+_Important Note_: If you install pint with setup.py install, this does *not* build the package in your local directory. So, if you then try to run pint from that directory you will get the *local* version, which will not be complete (unless you have also done the --inplace build as described above).  So, if you get errors about not finding str2ld, that is likely the cause. In that case, either cd to a different directory so your "import pint" commands get the installed version, or do the --inplace build as well.
+
 # Data files
 
 PINT requires detailed ephemerides for the Solar System motion and for the Earth's rotation. Files containing this information can be automatically downloaded by setup.py; the total volume is a few hundred megabytes. On installation, the data files are copied into the install directory, so you end up with two copies. 
