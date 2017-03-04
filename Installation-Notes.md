@@ -33,14 +33,11 @@ or, if you prefer using pip:
 
 `pip install . --user`
 
-Developers may want to build PINT in place, so they can see the effect of changes without having to re-install. In this case they will need to make sure that the top level directory (e.g. PINT) and PINT/pint are in their PYTHONPATH environment variable:
+Developers may want to build PINT in develop mode, so they can see the effect of changes without having to re-install. 
 
-`python setup.py build_ext --inplace`
+`python setup.py develop --user`
 
-For csh/tcsh:
-`setenv PYTHONPATH ${cwd}:${cwd}/pint:$PYTHONPATH`
-
-_Important Note_: If you install pint with setup.py install, this does *not* build the package in your local directory. So, if you then try to run pint from that directory you will get the *local* version, which will not be complete (unless you have also done the --inplace build as described above).  So, if you get errors about not finding str2ld, that is likely the cause. In that case, either cd to a different directory so your "import pint" commands get the installed version, or do the --inplace build as well.
+_Important Note_: If you install pint with setup.py install, this does *not* build the package in your local directory. So, if you then try to run pint from that directory you will get the *local* version, which will not be complete.  So, if you get errors about not finding str2ld, that is likely the cause.
 
 # Data files
 
