@@ -49,6 +49,10 @@ PINT also requires observatory clock correction data; these are currently read f
 
 After installing, to test your installed version:
 ```
+python setup.py nosetests
+```
+or, alternatively:
+```
 cd tests
 ./run-tests.sh
 ```
@@ -56,6 +60,7 @@ cd tests
 Or, if you want to test the local copy in-place, be in the top level directory:
 
 ```
+python setup.py build_ext --inplace
 ./run-tests-local.sh
 ```
 
