@@ -1,4 +1,4 @@
-The current version string is stored in `pint/_version.py` and is available as `pint.__version__` 
+The current version string is available as `pint.__version__` 
 
 PINT uses MAJOR.MINOR.PATCH versioning inspired by, but not strictly following, [Semantic Versioning](http://semver.org). PINT uses [versioneer.py](https://github.com/warner/python-versioneer) to make sure that `pint.__version__` is available in the code for version checking. This constructs the version string from git using tags and commit hashes.
 
