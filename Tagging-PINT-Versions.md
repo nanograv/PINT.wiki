@@ -4,7 +4,6 @@ PINT uses MAJOR.MINOR.PATCH versioning inspired by, but not strictly following, 
 
 To create a new tagged version of PINT (assuming you are going from  0.5.0 to 0.5.1):
 * First make sure you are on the PINT master branch in the nanograv/PINT repository and your working copy is clean (`git status`)
-* Commit that version
 * `git push origin`
 * Check that travis-ci says that the build is OK, before tagging!  If needed, push any bug fixes.
 * `git tag -a 0.5.1 -m "PINT version 0.5.1"` (**always use annotated tags by specifying -a**)
