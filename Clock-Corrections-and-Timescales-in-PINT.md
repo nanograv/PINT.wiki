@@ -21,7 +21,7 @@ People from the precise timing community know well that using MJD format for UTC
 
 Given a UTC(obs), PINT applies clock corrections to convert to UTC(GPS).  This can be done using either TEMPO or Tempo2 format clock files.  The default is to use the set of TEMPO clock files distributed with PINT in `pint/datafiles`. These correct UTC as measured by the observatory clock to the UTC(GPS) timescale from GPS.
 
-A further correction can ben applied to convert UTC(GPS) to "UTC" (which I think means UTC(USNO), but this should be confirmed).  This is done by default using the Tempo2-format gps2utc.clk file in `pint/datafiles`.  Those corrections are derived from [BIPM Circular T](http://www.bipm.org/en/bipm-services/timescales/time-ftp/Circular-T.html).  Whether this correction is applied is controlled by the `include_gps` argument to `pint.observatory.observatory.get_observatory()`.
+A further correction can be applied to convert UTC(GPS) to "UTC" (which I think means UTC(USNO), but this should be confirmed).  This is done by default using the Tempo2-format gps2utc.clk file in `pint/datafiles`.  Those corrections are derived from [BIPM Circular T](http://www.bipm.org/en/bipm-services/timescales/time-ftp/Circular-T.html).  Whether this correction is applied is controlled by the `include_gps` argument to `pint.observatory.observatory.get_observatory()`.
 
 ## Converting UTC to TAI
 
