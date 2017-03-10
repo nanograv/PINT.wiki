@@ -46,7 +46,15 @@ for Barycenter TOAs, they can be assumed to be TDB times regardless of whether P
 
 ## Converting TT to TDB [3]
 
+TDB is the independent argument of _barycentric_ solar system ephemerides. TDB varies from TT only by periodic variations. The difference TDB−TT is quasi-periodic, dominated by an annual term of amplitude 1.7 ms.
 
+The conversion from TT to TDB is done by astropy using the [`delta_tdb_tt()`](http://docs.astropy.org/en/stable/api/astropy.time.Time.html#astropy.time.Time.delta_tdb_tt) attribute. The way this works is fully described in the [SOFA Documentation (PDF)](http://www.iausofa.org/sofa_ts_c.pdf). 
+
+From the SOFA Docs:
+
+> The SOFA routine DTDB provides a detailed model (nearly 800 terms) for TDB−TT, accurate to a few nanoseconds in the present era when compared with the latest work. Its arguments are TDB (TT can be used instead without materially affecting the results), UT1, and the observer’s coordinates, expressed as longitude and the distances from the rotation axis and equator. If the application can tolerate errors of up to 2 μs, zeroes can be used for the final four arguments, giving a geocentric result. The example in the next Section demonstrates use of the DTDB routine, including what is involved in transforming the observer’s terrestrial coordinates into the required form.
+
+It is this DTDB transformation that requests the PINT Time objects representing TOAs have their `location` property set.
 
 ***
 
