@@ -28,13 +28,13 @@ A further correction can be applied to convert UTC(GPS) to "UTC" (which I think 
 UTC is converted to TAI by adding an integer number of seconds. The number changes to account for leap seconds, so that TAI is a continuous timescale. The current value (since January 2017) of TAI-UTC is 37.0 seconds.  In PINT, this conversion is handled by astropy, which in turn uses ERFA (the free version of IAU SOFA), which has the leap seconds hard coded. Versions of astropy **1.3** or later include the 2017 January 1 leap second. Note the 37 second difference in this example:
 
 ```
-In [10]: t = Time("2017-01-15T06:00:00.000",scale='utc',format='isot')
+In [10]: t = Time("2017-01-15T06:00:00.000",scale='utc',format='isot',precision=9)
 
 In [11]: t.utc.isot
-Out[11]: '2017-01-15T06:00:00.000'
+Out[11]: '2017-01-15T06:00:00.000000000'
 
 In [12]: t.tai.isot
-Out[12]: '2017-01-15T06:00:37.000'
+Out[12]: '2017-01-15T06:00:37.000000000'
 ```
 
 ## Converting TAI to TT
@@ -44,6 +44,10 @@ TT (also known as TDT) ticks at the same rate as TT and UTC, but for reasons of 
 The most common realization of TT is TT(TAI), which is defined as:
 `TT(TAI) = TAI + 32.184 seconds`
 
+```
+In [13]: t.tt.isot
+Out[13]: '2017-01-15T06:01:09.184000000'
+```
 PINT can also use TT(BIPM), which is a realization of TT published by the BIPM on their [web page](http://www.bipm.org/en/bipm-services/timescales/time-ftp/ttbipm.html). In PINT, this clock correction is read from the Tempo2-style clock file `pint/datafiles/tai2tt_bipm2015.clk`.  Whether this correction is enabled is controlled by the `include_bipm` argument to `pint.observatory.observatory.get_observatory()`.
 
 * WARNING: I think the current implementation of TT(BIPM) corrections has issues. It is applied in `TopoObs.clock_correction`. These corrections are supposed to be part of the UTC(obs) -> UTC transformation.  Currently, the SpecialObservatory classes all have clock_correction = 0.0.  If PINT is trying to use TT(BIPM), then probably observatories that have TT TOAs (like Geocenter, NICER, Fermi) want to have the BIPM corrections applied. I guess that 
@@ -61,6 +65,11 @@ From the SOFA Docs:
 
 It is this DTDB transformation that requests the PINT Time objects representing TOAs have their `location` property set.
 
+Following the examples above, for this time that has no `location` set, we get this (an offset of 361 µs from TT):
+```
+In [14]: t.tdb.isot
+Out[14]: '2017-01-15T06:01:09.184361443'
+```
 ***
 
 
