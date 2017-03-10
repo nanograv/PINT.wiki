@@ -1,3 +1,6 @@
+
+**This page is outdated. It needs to be updated now that the new Observatory class structure has been implemented.**
+
 An observatory that is at fixed geocentric coordinates and has a master clock that can be related to UTC via a simple clock correction file can just be added to datafiles/observatories.txt and used.  There are several observatories that are handled as special cases in the code:
 * Barycenter
 
