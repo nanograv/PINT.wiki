@@ -6,7 +6,7 @@ Here we walk through the transformations and how they happen for a typical TOA r
 
 TOA times read from TOA (.tim) files are assumed to be in the UTC timescale, referenced to an observatory clock (often a GPS-disciplined rubidium clock).  This timescale is denoted UTC(obs), where obs is the name of the observatory [2].  The MJD representation used in these files is the `pulsar_mjd`, as described below.
 
-### Pulsar UTC MJDs
+### Aside: Pulsar UTC MJDs
 
 People from the precise timing community know well that using MJD format for UTC times is a bad idea. There is not a unique way to assign MJDs to times during days with leap seconds, and MJD1 - MJD2 does not correctly give the time interval between two times, because of possible leap seconds between MJD1 and MJD2 (this has been the source of incorrect results in the literature).  Nevertheless, MJDs are commonly used for UTC times in many places. In pulsar timing, the MJD times in TOA (.tim) files are in the UTC time scale.  PINT follows TEMPO and Tempo2 in defining a pulsar MJD (in pint called `pulsar_mjd`) format, in which the integer part is the normal integer MJD and the fractional part is seconds_of_day/86400 [1]. The means that MJDs 'tick' at a constant rate, but there is no representation for a time during a leap second, so there is no way to have a TOA during that time.
 
@@ -20,7 +20,17 @@ A further correction can ben applied to convert UTC(GPS) to "UTC" (which I think
 
 ## Converting UTC to TAI
 
+UTC is converted to TAI by adding an integer number of seconds. The number changes to account for leap seconds, so that TAI is a continuous timescale. The current value (since January 2017) of TAI-UTC is 37.0 seconds.  In PINT, this conversion is handled by astropy, which in turn uses ERFA (the free version of IAU SOFA), which has the leap seconds hard coded. Versions of astropy **1.3** or later include the 2017 January 1 leap second. Note the 37 second difference in this example:
 
+```
+In [10]: t = Time("2017-01-15T06:00:00.000",scale='utc',format='isot')
+
+In [11]: t.utc.isot
+Out[11]: '2017-01-15T06:00:00.000'
+
+In [12]: t.tai.isot
+Out[12]: '2017-01-15T06:00:37.000'
+```
 
 ## Converting TAI to TT
 
