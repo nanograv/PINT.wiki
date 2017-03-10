@@ -2,13 +2,17 @@
 
 * Python 2.7 or later, or 3.5 or later
 
+* The current, authoritative list of requirements is in the repository in the following files:
+ * [requirements.txt](https://github.com/nanograv/PINT/blob/master/requirements.txt)
+ * [requirements_dev.txt](https://github.com/nanograv/PINT/blob/master/requirements_dev.txt)
+
 * To get the prerequisites, you can do the following (or the equivalent for your package manager):
- * PIP: `pip install numpy scipy astropy jplephem nose astropy-helpers`
- * MacPorts: `port install py27-numpy py27-scipy py27-astropy py27-nose py27-cython` (and install jplephem and astropy_helpers manually)
+ * PIP: `pip install numpy scipy astropy jplephem nose astropy-helpers emcee corner` (you may prefer to use the --user option for pip)
+ * MacPorts: `port install py27-numpy py27-scipy py27-astropy py27-nose py27-cython py27-emcee` (and install jplephem, corner, and astropy_helpers manually or with pip)
 * or install the following manually:
- * numpy (1.9 or later) http://www.numpy.org
+ * numpy (1.11 or later) http://www.numpy.org
  * astropy (1.3 or later) http://github.com/astropy/astropy (Note that PINT versions 0.5.1 and earlier only require astropy 1.2)
- * jplephem (2.5 or later) https://pypi.python.org/pypi/jplephem
+ * jplephem (2.6 or later) https://pypi.python.org/pypi/jplephem
  * astropy_helpers https://pypi.org/project/astropy-helpers/
 
 * TEMPO (currently required for access to clock correction files)
