@@ -1,4 +1,4 @@
-Clock corrections and timescale conversions in PINT are handled by a combination of astropy Time objects (and its built in timescale transformation capabilities) and (currently) TEMPO-style clock correction files stored in `pint/datafiles`.
+Clock corrections and timescale conversions in PINT are handled by a combination of astropy Time objects (and its built in timescale transformation capabilities) and clock correction files stored in `pint/datafiles`.
 
 Here we walk through the transformations and how they happen for a typical TOA read from a .tim file.
 
