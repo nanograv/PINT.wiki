@@ -70,6 +70,11 @@ Following the examples above, for this time that has no `location` set, we get t
 In [14]: t.tdb.isot
 Out[14]: '2017-01-15T06:01:09.184361443'
 ```
+
+Setting the `location` to a spot on the Earth's surface (e.g. longitude +36 deg, latitude +21 deg) changes the TDB value by 0.68 µs.
+
+* Question: Does setting the `location` to the spacecraft location when using spacecraft photon TOAs do the 'right' thing?
+
 ***
 
 
