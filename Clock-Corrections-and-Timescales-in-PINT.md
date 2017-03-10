@@ -4,7 +4,12 @@ Here we walk through the transformations and how they happen for a typical TOA r
 
 ## Getting UTC times
 
-TOA times read from TOA (.tim) files are assumed to be in the UTC timescale, referenced to an observatory clock (often a GPS-disciplined rubidium clock).  This timescale is denoted UTC(obs), where obs is the name of the observatory [2].  The MJD representation used in these files is the `pulsar_mjd`, as described below.
+TOA times read from TOA (.tim) files are assumed to be in the UTC timescale, referenced to an observatory clock (often a GPS-disciplined rubidium clock).  This timescale is denoted UTC(obs), where obs is the name of the observatory [2].  The MJD representation used in these files is the `pulsar_mjd`, as described below. When reading from a file, precision is maintained by reading the integer and fractional parts into separate values (`arg1` and `arg2`). Then the `Time` object is instantiated like this:
+```
+time.Time(arg1, arg2, scale=scale,
+                    location=site.earth_location,
+                    format='pulsar_mjd', precision=9)
+```
 
 ### Aside: Pulsar UTC MJDs
 
