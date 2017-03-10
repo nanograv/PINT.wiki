@@ -34,6 +34,13 @@ Out[12]: '2017-01-15T06:00:37.000'
 
 ## Converting TAI to TT
 
+TT (also known as TDT) ticks at the same rate as TT and UTC, but for reasons of continuity has an offset. TT has a unit of duration 86400 SI seconds on the geoid and is the independent argument of apparent _geocentric_ ephemerides.
+
+The most common realization of TT is TT(TAI), which is defined as:
+`TT(TAI) = TAI + 32.184 seconds`
+
+PINT can also use TT(BIPM), which is a realization of TT published by the BIPM on their [web page](http://www.bipm.org/en/bipm-services/timescales/time-ftp/ttbipm.html). In PINT, this clock correction is read from the Tempo2-style clock file `pint/datafiles/tai2tt_bipm2015.clk`.  Whether this correction is enabled is controlled by the `include_bipm` argument to `pint.observatory.observatory.get_observatory()`.
+
 ## Converting TT to TDB [3]
 
 
