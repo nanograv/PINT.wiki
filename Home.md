@@ -4,6 +4,7 @@
 * [[Installation Notes]]
 * [[Using PINT]]
 * [[Observatory Special Cases]]
+* [[Clock Corrections and Timescales in PINT]]
 * [[Python Compatibility]]
 * [[Code Architecture]]
 * [[Feature Planning]]
