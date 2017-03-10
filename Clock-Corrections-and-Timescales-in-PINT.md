@@ -65,6 +65,9 @@ From the SOFA Docs:
 
 > The SOFA routine DTDB provides a detailed model (nearly 800 terms) for TDB−TT, accurate to a few nanoseconds in the present era when compared with the latest work. Its arguments are TDB (TT can be used instead without materially affecting the results), UT1, and the observer’s coordinates, expressed as longitude and the distances from the rotation axis and equator. If the application can tolerate errors of up to 2 μs, zeroes can be used for the final four arguments, giving a geocentric result. The example in the next Section demonstrates use of the DTDB routine, including what is involved in transforming the observer’s terrestrial coordinates into the required form.
 
+I am not actually sure whether the SOFA routine is identical to either [Irwin & Fukushima (1999)](http://adsabs.harvard.edu/abs/1999A%26A...348..642I) or [Fairhead & Bretagnon 
+(1990)](http://adsabs.harvard.edu/abs/1990A%26A...229..240F). Note that Tempo2 selects between these two published models by setting TIMEEPH to either IF99 or FB90.
+
 It is this DTDB transformation that requests the PINT Time objects representing TOAs have their `location` property set.
 
 Following the examples above, for this time that has no `location` set, we get this (an offset of 361 µs from TT):
