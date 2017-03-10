@@ -1,4 +1,4 @@
-Start using PINT by going through the [`PINT_walkthough.ipynb`](https://github.com/nanograv/PINT/blob/master/examples/Example%20of%20parameter%20usage.ipynb) IPython notebook.
+Start using PINT by going through the [`PINT_walkthough.ipynb`](https://github.com/nanograv/PINT/blob/master/examples/PINT_walkthrough.ipynb) IPython notebook.
 
 To see how it is used programmatically, look at `examples/fit_NGC6440E.py`
 
