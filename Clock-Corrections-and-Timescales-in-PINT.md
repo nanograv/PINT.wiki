@@ -21,6 +21,8 @@ People from the precise timing community know well that using MJD format for UTC
 
 Given a UTC(obs), PINT applies clock corrections to convert to UTC(GPS).  This can be done using either TEMPO or Tempo2 format clock files.  The default is to use the set of TEMPO clock files distributed with PINT in `pint/datafiles`. These correct UTC as measured by the observatory clock to the UTC(GPS) timescale from GPS.
 
+> NOTE: I (@paulray) really don't have a good understanding of the TEMPO clock correction files.  What is the deal with the two columns?  If you apply the clock correction, exactly what timescale are you on?  Is it always UTC(GPS)? Could someone add a better explanation of them here?  In most comments and docs, it says things like "apply the clock correction" without clearly defining what timescale the correction goes from and to. Tempo2 is generally clearer in its clock correction strategy.
+
 A further correction can be applied to convert UTC(GPS) to "UTC" (which I think means UTC(USNO), but this should be confirmed).  This is done by default using the Tempo2-format gps2utc.clk file in `pint/datafiles`.  Those corrections are derived from [BIPM Circular T](http://www.bipm.org/en/bipm-services/timescales/time-ftp/Circular-T.html).  Whether this correction is applied is controlled by the `include_gps` argument to `pint.observatory.observatory.get_observatory()`.
 
 ## Converting UTC to TAI
@@ -50,7 +52,7 @@ Out[13]: '2017-01-15T06:01:09.184000000'
 ```
 PINT can also use TT(BIPM), which is a realization of TT published by the BIPM on their [web page](http://www.bipm.org/en/bipm-services/timescales/time-ftp/ttbipm.html). In PINT, this clock correction is read from the Tempo2-style clock file `pint/datafiles/tai2tt_bipm2015.clk`.  Whether this correction is enabled is controlled by the `include_bipm` argument to `pint.observatory.observatory.get_observatory()`.
 
-* WARNING: I think the current implementation of TT(BIPM) corrections has issues. It is applied in `TopoObs.clock_correction`. These corrections are supposed to be part of the UTC(obs) -> UTC transformation.  Currently, the SpecialObservatory classes all have clock_correction = 0.0.  If PINT is trying to use TT(BIPM), then probably observatories that have TT TOAs (like Geocenter, NICER, Fermi) want to have the BIPM corrections applied. I guess that 
+> WARNING: I think the current implementation of TT(BIPM) corrections has issues. It is applied in `TopoObs.clock_correction`. These corrections are supposed to be part of the UTC(obs) -> UTC transformation.  Currently, the SpecialObservatory classes all have clock_correction = 0.0.  If PINT is trying to use TT(BIPM), then probably observatories that have TT TOAs (like Geocenter, NICER, Fermi) want to have the BIPM corrections applied. I guess that 
 for Barycenter TOAs, they can be assumed to be TDB times regardless of whether PINT is set to TT(TAI) or TT(BIPM) since the TT -> TDB correction has already been applied.
 
 ## Converting TT to TDB [3]
@@ -73,7 +75,7 @@ Out[14]: '2017-01-15T06:01:09.184361443'
 
 Setting the `location` to a spot on the Earth's surface (e.g. longitude +36 deg, latitude +21 deg) changes the TDB value by 0.68 µs.
 
-* Question: Does setting the `location` to the spacecraft location when using spacecraft photon TOAs do the 'right' thing?
+> Question: Does setting the `location` to the spacecraft location when using spacecraft photon TOAs do the 'right' thing?
 
 ***
 
