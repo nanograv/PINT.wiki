@@ -2,15 +2,9 @@ Clock corrections and timescale conversions in PINT are handled by a combination
 
 Here we walk through the transformations and how they happen for a typical TOA read from a .tim file.
 
-# Getting UTC times
+## Getting UTC times
 
 TOA times read from TOA (.tim) files are assumed to be in the UTC timescale, referenced to an observatory clock (often a GPS-disciplined rubidium clock).  This timescale is denoted UTC(obs), where obs is the name of the observatory [2].  The MJD representation used in these files is the `pulsar_mjd`, as described below.
-
-# Converting UTC(obs) to other realizations of UTC
-
-Given a UTC(obs), PINT applies clock corrections to convert to UTC(GPS).  This can be done using either TEMPO or Tempo2 format clock files.  The default is to use the set of TEMPO clock files distributed with PINT in `pint/datafiles`. These correct UTC as measured by the observatory clock to the UTC(GPS) timescale from GPS.
-
-A further correction can ben applied to convert UTC(GPS) to "UTC" (which I think means UTC(USNO), but this should be confirmed).  This is done by default using the Tempo2-format gps2utc.clk file in `pint/datafiles`.  Those corrections are derived from [BIPM Circular T](http://www.bipm.org/en/bipm-services/timescales/time-ftp/Circular-T.html).
 
 ### Pulsar UTC MJDs
 
@@ -18,6 +12,29 @@ People from the precise timing community know well that using MJD format for UTC
 
 * I think we need to look through PINT for Time inits with `format='mjd'` and make sure they are correct. Those may break on leap second days. They should probably all be `format='pulsar_mjd'`
 
+## Converting UTC(obs) to other realizations of UTC
+
+Given a UTC(obs), PINT applies clock corrections to convert to UTC(GPS).  This can be done using either TEMPO or Tempo2 format clock files.  The default is to use the set of TEMPO clock files distributed with PINT in `pint/datafiles`. These correct UTC as measured by the observatory clock to the UTC(GPS) timescale from GPS.
+
+A further correction can ben applied to convert UTC(GPS) to "UTC" (which I think means UTC(USNO), but this should be confirmed).  This is done by default using the Tempo2-format gps2utc.clk file in `pint/datafiles`.  Those corrections are derived from [BIPM Circular T](http://www.bipm.org/en/bipm-services/timescales/time-ftp/Circular-T.html).  Whether this correction is applied is controlled by the `include_gps` argument to `pint.observatory.observatory.get_observatory()`.
+
+## Converting UTC to TAI
+
+
+
+## Converting TAI to TT
+
+## Converting TT to TDB [3]
+
+
+
+***
+
+
+### Notes
+
 [1] Note that some other codes (notably IAU SOFA and thus astropy) use seconds_of_day/86400 for non-leap-second days and seconds_of_day/86401 for days with a leap second.  This makes MJDs 'tick' at a different rate on leap second days, but allows all times to have a representation. PINT code that *writes* TOA files needs to ensure it is using the `pulsar_mjd` format for compatibility with the PINT, TEMPO and Tempo2 tim file readers.
 
 [2] Note that this is not sufficient to distinguish between multiple instruments or backends at an observatory. In the past, this has been dealt with by making two different observatory names (e.g. ncy and ncyobs), which have the same position, but different clock correction files. PINT really should do this a better way.
+
+[3] PINT really needs to support TCB as well as TDB, but this is not currently implemented.
