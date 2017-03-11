@@ -17,6 +17,23 @@ People from the precise timing community know well that using MJD format for UTC
 
 * WARNING: I (@paulray) think we need to look through PINT for Time inits with `format='mjd'` and make sure they are correct. Those may break on leap second days. They should probably all be `format='pulsar_mjd'`
 
+This example illustrates the issue.  On a leap second day (MJD 56108), the MJD 56108.25 corresponds to exactly 6:00 AM in the `pulsar_mjd format`, but is 0.25 seconds later in the `mjd` format that astropy uses.  On any other day, both will be exactly 6:00 AM.
+
+```
+In [5]:  from astropy.time import Time
+
+In [6]: import pint.pulsar_mjd
+
+In [7]: t1 = Time(56108.25,scale='utc',format='mjd',precision=9)
+
+In [8]: t2 = Time(56108.25, scale='utc',format='pulsar_mjd',precision=9)
+
+In [9]: t1.isot
+Out[9]: '2012-06-30T06:00:00.250000000'
+
+In [10]: t2.isot
+Out[10]: '2012-06-30T06:00:00.000000000'
+```
 ## Converting UTC(obs) to other realizations of UTC
 
 Given a UTC(obs), PINT applies clock corrections to convert to UTC(GPS).  This can be done using either TEMPO or Tempo2 format clock files.  The default is to use the set of TEMPO clock files distributed with PINT in `pint/datafiles`. These correct UTC as measured by the observatory clock to the UTC(GPS) timescale from GPS.
