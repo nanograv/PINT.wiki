@@ -33,7 +33,7 @@ In [10]: t2.isot
 Out[10]: '2012-06-30T06:00:00.000000000'
 ```
 
-* WARNING: I (@paulray) think we need to look through PINT for Time inits with `format='mjd'` and make sure they are correct. Those may break on leap second days. They should probably all be `format='pulsar_mjd'`
+> WARNING: I (@paulray) think we need to look through PINT for Time inits with `format='mjd'` and make sure they are correct. Those may break on leap second days. They should probably all be `format='pulsar_mjd'`
 
 ## Converting UTC(obs) to other realizations of UTC
 
