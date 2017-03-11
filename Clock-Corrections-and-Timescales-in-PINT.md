@@ -17,7 +17,7 @@ People from the precise timing community know well that using MJD format for UTC
 
 * WARNING: I (@paulray) think we need to look through PINT for Time inits with `format='mjd'` and make sure they are correct. Those may break on leap second days. They should probably all be `format='pulsar_mjd'`
 
-This example illustrates the issue.  On a leap second day (MJD 56108), the MJD 56108.25 corresponds to exactly 6:00 AM in the `pulsar_mjd format`, but is 0.25 seconds later in the `mjd` format that astropy uses.  On any other day, both will be exactly 6:00 AM.
+This example illustrates the issue.  On a leap second day (MJD 56108), the MJD 56108.25 corresponds to exactly 6:00 AM in the `pulsar_mjd` format, but is 0.25 seconds later in the `mjd` format that astropy uses.  On any other day, both will be exactly 6:00 AM.
 
 ```
 In [5]:  from astropy.time import Time
