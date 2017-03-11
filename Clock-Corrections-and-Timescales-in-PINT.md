@@ -15,8 +15,6 @@ time.Time(arg1, arg2, scale=scale,
 
 People from the precise timing community know well that using MJD format for UTC times is a bad idea. There is not a unique way to assign MJDs to times during days with leap seconds, and MJD1 - MJD2 does not correctly give the time interval between two times, because of possible leap seconds between MJD1 and MJD2 (this has been the source of incorrect results in the literature).  Nevertheless, MJDs are commonly used for UTC times in many places. In pulsar timing, the MJD times in TOA (.tim) files are in the UTC time scale.  PINT follows TEMPO and Tempo2 in defining a pulsar MJD (in pint called `pulsar_mjd`) format, in which the integer part is the normal integer MJD and the fractional part is seconds_of_day/86400 [1]. The means that MJDs 'tick' at a constant rate, but there is no representation for a time during a leap second, so there is no way to have a TOA during that time.
 
-* WARNING: I (@paulray) think we need to look through PINT for Time inits with `format='mjd'` and make sure they are correct. Those may break on leap second days. They should probably all be `format='pulsar_mjd'`
-
 This example illustrates the issue.  On a leap second day (MJD 56108), the MJD 56108.25 corresponds to exactly 6:00 AM in the `pulsar_mjd` format, but is 0.25 seconds later in the `mjd` format that astropy uses.  On any other day, both will be exactly 6:00 AM.
 
 ```
@@ -34,6 +32,9 @@ Out[9]: '2012-06-30T06:00:00.250000000'
 In [10]: t2.isot
 Out[10]: '2012-06-30T06:00:00.000000000'
 ```
+
+* WARNING: I (@paulray) think we need to look through PINT for Time inits with `format='mjd'` and make sure they are correct. Those may break on leap second days. They should probably all be `format='pulsar_mjd'`
+
 ## Converting UTC(obs) to other realizations of UTC
 
 Given a UTC(obs), PINT applies clock corrections to convert to UTC(GPS).  This can be done using either TEMPO or Tempo2 format clock files.  The default is to use the set of TEMPO clock files distributed with PINT in `pint/datafiles`. These correct UTC as measured by the observatory clock to the UTC(GPS) timescale from GPS.
