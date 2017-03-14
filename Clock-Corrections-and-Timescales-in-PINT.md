@@ -103,7 +103,7 @@ Setting the `location` to a spot on the Earth's surface (e.g. longitude +36 deg,
 
 ### Notes
 
-[1] Note that some other codes (notably IAU SOFA and thus astropy) use seconds_of_day/86400 for non-leap-second days and seconds_of_day/86401 for days with a leap second.  This makes MJDs 'tick' at a different rate on leap second days, but allows all times to have a representation. PINT code that *writes* TOA files needs to ensure it is using the `pulsar_mjd` format for compatibility with the PINT, TEMPO and Tempo2 tim file readers.
+[1] Note that some other codes (notably IAU SOFA and thus astropy) use seconds_of_day/86400 for non-leap-second days and seconds_of_day/86401 for days with a leap second.  This makes MJDs 'tick' at a different rate on leap second days, but allows all times to have a representation. PINT code that *writes* TOA files needs to ensure it is using the `pulsar_mjd` format for compatibility with the PINT, TEMPO and Tempo2 tim file readers.  There is discussion of this issue [here](https://github.com/astropy/astropy/issues/5369)
 
 [2] Note that this is not sufficient to distinguish between multiple instruments or backends at an observatory. In the past, this has been dealt with by making two different observatory names (e.g. ncy and ncyobs), which have the same position, but different clock correction files. PINT really should do this a better way.
 
