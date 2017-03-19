@@ -7,8 +7,6 @@ The pages below are generally developers notes, not end-user documentation.
 ***
 
 * [[Design Philosophy]]
-* [[Installation Notes]]
-* [[Using PINT]]
 * [[Observatory Special Cases]]
 * [[Clock Corrections and Timescales in PINT]]
 * [[Python Compatibility]]
