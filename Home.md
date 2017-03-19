@@ -2,7 +2,7 @@
 
 Complete documentation for PINT is available [here](http://nanograv-pint.readthedocs.io/en/latest/).
 
-The pages below are generally developers notes, not end-user documentation.
+The pages below are generally developers' notes, not end-user documentation.
 
 ***
 
