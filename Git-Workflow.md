@@ -19,8 +19,8 @@ The basic git workflow is that developers should fork the repository and develop
 * Do _not_ commit local (i.e. user-specific) changes to setup.py.  Stash those if needed.
 
 ### When you are ready to merge your changes with nanograv/PINT
-* Build the package in-place: `python setup.py build_ext --inplace`
-* First, make _sure_ that the test suite `run-tests-local.sh` runs without error. Fix any issues.
+
+* First, make _sure_ that the test suite `make test` runs without error. Fix any issues.
 * Make sure to check the coverage report (view `tests/datafile/coverage/index.html`). Your new code should be covered by tests!
 * Update your master with nanograv/master as described above
 * Rebase your feature onto the master, and resolve any conflicts.  This way the person contributing a feature is responsible for making sure it works with the main branch.  If, as recommended, you have not pushed your branch to github, this all happens locally and will result in a nice linear commit history.
