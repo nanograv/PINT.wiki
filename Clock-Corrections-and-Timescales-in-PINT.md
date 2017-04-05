@@ -88,10 +88,21 @@ From the SOFA Docs:
 
 > The SOFA routine DTDB provides a detailed model (nearly 800 terms) for TDB−TT, accurate to a few nanoseconds in the present era when compared with the latest work. Its arguments are TDB (TT can be used instead without materially affecting the results), UT1, and the observer’s coordinates, expressed as longitude and the distances from the rotation axis and equator. If the application can tolerate errors of up to 2 μs, zeroes can be used for the final four arguments, giving a geocentric result. The example in the next Section demonstrates use of the DTDB routine, including what is involved in transforming the observer’s terrestrial coordinates into the required form.
 
-I am not actually sure whether the SOFA routine is identical to either [Irwin & Fukushima (1999)](http://adsabs.harvard.edu/abs/1999A%26A...348..642I) or [Fairhead & Bretagnon 
-(1990)](http://adsabs.harvard.edu/abs/1990A%26A...229..240F). Note that Tempo2 selects between these two published models by setting TIMEEPH to either IF99 or FB90.
+The SOFA code for [dtdb.c](http://www.iausofa.org/2012_0301_C/sofa/dtdb.c), uses the [Fairhead & Bretagnon 
+(1990)](http://adsabs.harvard.edu/abs/1990A%26A...229..240F) model for computing the geocentric conversion from TT to TDB.  Note that Tempo2 selects between this and [Irwin & Fukushima (1999)](http://adsabs.harvard.edu/abs/1999A%26A...348..642I)  by setting TIMEEPH to either FB90 or IF99.
 
 It is this DTDB transformation that requests the PINT Time objects representing TOAs have their `location` property set.
+
+The location-dependent part of the transformation is also describe in the SOFA code:
+> The topocentric part of the model is from Moyer (1981) and
+     Murray (1983), with fundamental arguments adapted from
+     Simon et al. 1994.  It is an approximation to the expression
+     ( v / c ) . ( r / c ), where v is the barycentric velocity of
+     the Earth, r is the geocentric position of the observer and
+     c is the speed of light.
+     By supplying zeroes for u and v, the topocentric part of the
+     model can be nullified, and the function will return the Fairhead
+     & Bretagnon result alone.
 
 Following the examples above, for this time that has no `location` set, we get this (an offset of 361 µs from TT):
 ```
