@@ -100,7 +100,7 @@ The location-dependent part of the transformation is also describe in the SOFA c
      ( v / c ) . ( r / c ), where v is the barycentric velocity of
      the Earth, r is the geocentric position of the observer and
      c is the speed of light.
-     By supplying zeroes for u and v, the topocentric part of the
+     By supplying zeroes for [the position], the topocentric part of the
      model can be nullified, and the function will return the Fairhead
      & Bretagnon result alone.
 
