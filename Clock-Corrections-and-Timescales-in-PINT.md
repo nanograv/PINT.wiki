@@ -69,6 +69,7 @@ In [13]: t.tt.isot
 Out[13]: '2017-01-15T06:01:09.184000000'
 ```
 PINT can also use TT(BIPM), which is a realization of TT published by the BIPM on their [web page](http://www.bipm.org/en/bipm-services/timescales/time-ftp/ttbipm.html). In PINT, this clock correction is read from the Tempo2-style clock file `pint/datafiles/tai2tt_bipm2015.clk`.  Whether this correction is enabled is controlled by the `include_bipm` argument to `pint.observatory.observatory.get_observatory()`.
+**Note: The current difference between TT(TAI) and TT(BIPM) is about 27 microseconds.**
 
 > WARNING: I think the current implementation of TT(BIPM) corrections has issues. It is applied in `TopoObs.clock_correction`. These corrections are supposed to be part of the UTC(obs) -> UTC transformation.  Currently, the SpecialObservatory classes all have clock_correction = 0.0.  If PINT is trying to use TT(BIPM), then probably observatories that have TT TOAs (like Geocenter, NICER, Fermi) want to have the BIPM corrections applied. I guess that 
 for Barycenter TOAs, they can be assumed to be TDB times regardless of whether PINT is set to TT(TAI) or TT(BIPM) since the TT -> TDB correction has already been applied.
