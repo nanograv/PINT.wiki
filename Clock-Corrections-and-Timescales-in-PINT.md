@@ -113,7 +113,7 @@ Out[14]: '2017-01-15T06:01:09.184361443'
 
 Setting the `location` to a spot on the Earth's surface (e.g. longitude +36 deg, latitude +21 deg) changes the TDB value by 0.68 µs.
 
-> Question: Does setting the `location` to the spacecraft location when using spacecraft photon TOAs do the 'right' thing? For example, does setting the location implicitly assume that the observatory is co-rotating with the Earth and use that to compute the velocity used in the time dilation function?
+> Question: Does setting the `location` to the spacecraft location when using spacecraft photon TOAs do the 'right' thing? For example, does setting the location implicitly assume that the observatory is co-rotating with the Earth and use that to compute the velocity used in the time dilation function? Answer: Yes, I believe that is the right thing to do. That term "expresses the fact that events simultaneous in the barycentric system usually are not simultaneous in the geocentric system" (see Eqn 13 in <https://ui.adsabs.harvard.edu/abs/1991CeMDA..52..355S/abstract>).
 
 ***
 
