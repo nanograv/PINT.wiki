@@ -1,0 +1,16 @@
+The changes between PINT and TEMPO/TEMPO2 par files:
+
+| PINT line | TEMPO line     | TEMPO2 line    |
+| --------- | -------------- | -------------- |
+| Head      | Empty          | `MODE 1`         |
+| `CHI2`      | No Change      | No Change      |
+| `SWM`       | No Change      | No Change      |
+| `A1DOT`     | name: `XDOT`     | name: `XDOT`     |
+| `STIGMA`    | name: `VARSIGMA` | name: `VARSIGMA` |
+| `NHARMS`    | type: `int`      | type: `int`      |
+| `ECL`       | No Change      | value: `IERS2003`|
+| `EFAC`      | name: `T2EFAC`   | name: `T2EFAC`   |
+| `EQUAD`     | name: `T2EQUAD`  | name: `T2EQUAD`  |
+| `T2CMETHOD` | No Change      | Comment out    |
+
+Currently implemented in `src/pint/models/parfile_format.py`
