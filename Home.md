@@ -2,9 +2,14 @@
 
 Complete documentation for PINT is available [here](http://nanograv-pint.readthedocs.io/en/latest/).
 
-The pages below are developers' notes, not end-user documentation.
+***
+Additional user documentation:
+
+* [[PINT-vs.-TEMPO(2)-par-file-changes]]
 
 ***
+
+Developers' notes (not end-user documentation)
 
 * [[Observatory Special Cases]]
 * [[Modern Par File Format]]
