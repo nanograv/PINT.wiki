@@ -9,3 +9,20 @@ For example, the file `NGC6440E.par` from the [Time a Pulsar](https://nanograv-p
 import pint
 fullfilename = pint.config.examplefile("NGC6440E.par")
 ```
+
+### Load a par file
+```python
+from pint.models import get_model
+m = get_model(parfile)
+```
+
+### Load a tim file
+```python
+from pint.toa import get_TOAs
+t = get_TOAs(timfile)
+```
+
+### Load a tim and par file together:
+```python
+m, t = get_model_and_toas(parfile, timfile)
+```
