@@ -22,14 +22,14 @@ from pint.toa import get_TOAs
 t = get_TOAs(timfile)
 ```
 
-### Load a tim and par file together:
+### Load a tim and par file together
 ```python
 m, t = get_model_and_toas(parfile, timfile)
 ```
 
-### Get the red noise basis functions and the corresponding coefficients out of a PINT fitter object:
+### Get the red noise basis functions and the corresponding coefficients out of a PINT fitter object
 
-### Select TOAs:
+### Select TOAs
 You can index by column name into the TOAs object, so you can do `toas["observatory"]` or whatever the column is called; and that's an array, so you can do `toas["observatory"]=="arecibo"` to get a Boolean array; and you can index with boolean arrays, so you can do `toas[toas["observatory"]=="arecibo"]` to get a new TOAs object referencing a subset.
 
 ### Avoid "KeyError: 'obs_jupiter_pos' error when trying to grab residuals?"
@@ -39,7 +39,7 @@ ts.compute_posvels(ephem,planets=True)
 ```
 This should be done automatically if you load your TOAs with the `get_TOAs()`  or `get_model_and_TOAs()`
 
-### Convert from ELAT/ELONG <-> RA/DEC if I have a timing model:
+### Convert from ELAT/ELONG <-> RA/DEC if I have a timing model
 ```python
 model.as_ICRS(epoch=epoch)
 ```
