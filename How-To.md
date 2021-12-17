@@ -26,6 +26,7 @@ t = get_TOAs(timfile)
 
 ### Load a tim and par file together
 ```python
+from pint.models import get_model_and_toas
 m, t = get_model_and_toas(parfile, timfile)
 ```
 
