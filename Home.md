@@ -5,7 +5,8 @@ Complete documentation for PINT is available [here](http://nanograv-pint.readthe
 ***
 Additional user documentation:
 
-* [[PINT-vs.-TEMPO(2)-par-file-changes]]
+* [[How To]]
+* [[PINT vs. TEMPO(2) par file changes]]
 
 ***
 
