@@ -7,7 +7,7 @@ Additional user documentation:
 
 * [[How To]]
 * [[PINT vs. TEMPO(2) par file changes]]
-* Notebooks:
+* Notebooks (download to run):
   * [gridding parameters](files/grid_parameters.ipynb)
   * [gridding J0740](files/Grid_J0740.ipynb)
 
