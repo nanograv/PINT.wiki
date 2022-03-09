@@ -58,7 +58,7 @@ does the same for `AstrometryEcliptic` (with an optional specification of the ob
 ```python
 import numpy as np
 from astropy import units as u, constants as c
-from pint.models import get_model, get_model_and_toas, parameter, DelayJump
+from pint.models import get_model, get_model_and_toas, parameter
 from pint import fitter
 from pint.models import PhaseJump
 import pint.config
@@ -84,7 +84,7 @@ fnojump.fit_toas()
 
 
 # add the Jump Component to the model
-m.add_component(DelayJump(), validate=False)
+m.add_component(PhaseJump(), validate=False)
 
 # now add the actual jump
 # it can be keyed on any parameter that maskParameter will accept
@@ -98,7 +98,7 @@ par = parameter.maskParameter(
     units=u.s,
     frozen=False,
     )
-m.components['DelayJump'].add_param(par, setup=True)
+m.components['PhaseJump'].add_param(par, setup=True)
 
 # and fit with a jump
 fjump = fitter.WLSFitter(toas=t, model=m, track_mode="use_pulse_numbers")
