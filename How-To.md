@@ -100,6 +100,9 @@ par = parameter.maskParameter(
     )
 m.components['PhaseJump'].add_param(par, setup=True)
 
+# you can also do it indirectly through the flags as:
+# m.components["PhaseJump"].add_jump_and_flags(t.table["flags"][clusters == 3])
+
 # and fit with a jump
 fjump = fitter.WLSFitter(toas=t, model=m, track_mode="use_pulse_numbers")
 fjump.fit_toas()
