@@ -119,3 +119,4 @@ Best-fit value of the jump is -0.048772786677935796 s +/- 1.114921182802775e-05 
 ```
 showing that the offset we applied has been absorbed by the jump (plus a little extra, so chi^2 has actually improved).
 
+See [`maskParamter`](https://nanograv-pint.readthedocs.io/en/latest/_autosummary/pint.models.parameter.maskParameter.html#pint.models.parameter.maskParameter) documentation on the ways to select the TOAs.
