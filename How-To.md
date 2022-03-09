@@ -51,3 +51,71 @@ which will give it to you as a model with `AstrometryEquatorial` components at t
 model.as_ECL(epoch=epoch)
 ```
 does the same for `AstrometryEcliptic` (with an optional specification of the obliquity).
+
+
+### Add a jump programmatically
+`PINT` can handle jumps in the model outside a `par` file.  An example is:
+```python
+import numpy as np
+from astropy import units as u, constants as c
+from pint.models import get_model, get_model_and_toas, parameter, DelayJump
+from pint import fitter
+from pint.models import PhaseJump
+import pint.config
+
+m, t = get_model_and_toas(pint.config.examplefile("NGC6440E.par"),
+                          pint.config.examplefile("NGC6440E.tim"))
+
+# fit the nominal model
+f = fitter.WLSFitter(toas=t, model=m)
+f.fit_toas()
+
+# group TOAs: find clusters with gaps of <2h
+clusters = t.get_clusters(add_column=True)
+
+# put in the pulse numbers based on the previous fit
+t.compute_pulse_numbers(f.model)
+# just for a test, add an offset to a set of TOAs
+t['delta_pulse_number'][clusters==3]+=3
+
+# now fit without a jump
+fnojump = fitter.WLSFitter(toas=t, model=m, track_mode="use_pulse_numbers")
+fnojump.fit_toas()
+
+
+# add the Jump Component to the model
+m.add_component(DelayJump(), validate=False)
+
+# now add the actual jump
+# it can be keyed on any parameter that maskParameter will accept
+# here we will use a range of MJDs
+par = parameter.maskParameter(
+    "JUMP",
+    key="mjd",
+    value=0.0,
+    key_value=[t[clusters==3].get_mjds().min().value,
+               t[clusters==3].get_mjds().max().value],
+    units=u.s,
+    frozen=False,
+    )
+m.components['DelayJump'].add_param(par, setup=True)
+
+# and fit with a jump
+fjump = fitter.WLSFitter(toas=t, model=m, track_mode="use_pulse_numbers")
+fjump.fit_toas()
+
+print(f"Original chi^2 = {f.resids.calc_chi2():.2f} for {f.resids.dof} DOF")
+print(f"After adding 3 rotations to some TOAs, chi^2 = {fnojump.resids.calc_chi2():.2f} for {fnojump.resids.dof} DOF")
+print(f"Then after adding a jump to those TOAs, chi^2 = {fjump.resids.calc_chi2():.2f} for {fjump.resids.dof} DOF")
+print(f"Best-fit value of the jump is {fjump.model.JUMP1.quantity} +/- {fjump.model.JUMP1.uncertainty} ({(fjump.model.JUMP1.quantity*fjump.model.F0.quantity).decompose():.3f} +/- {(fjump.model.JUMP1.uncertainty*fjump.model.F0.quantity).decompose():.3f} rotations)")
+```
+
+which returns:
+```
+Original chi^2 = 59.57 for 56 DOF
+After adding 3 rotations to some TOAs, chi^2 = 19136746.30 for 56 DOF
+Then after adding a jump to those TOAs, chi^2 = 56.60 for 55 DOF
+Best-fit value of the jump is -0.048772786677935796 s +/- 1.114921182802775e-05 s (-2.999 +/- 0.001 rotations)
+```
+showing that the offset we applied has been absorbed by the jump (plus a little extra, so chi^2 has actually improved).
+
