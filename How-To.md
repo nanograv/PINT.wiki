@@ -125,11 +125,11 @@ showing that the offset we applied has been absorbed by the jump (plus a little 
 See [`maskParamter`](https://nanograv-pint.readthedocs.io/en/latest/_autosummary/pint.models.parameter.maskParameter.html#pint.models.parameter.maskParameter) documentation on the ways to select the TOAs.
 
 
-
-"""below are several tools i use for new pulsar timing, including cleaning TOAs, adding wraps, and fitting parameters
+# new pulsar timing tools
+below are several tools i use for new pulsar timing, including cleaning TOAs, adding wraps, and fitting parameters
 
 various packages I use as well as some little convenience functions
-"""    
+   
     import numpy as np
     import matplotlib.pyplot as plt
     import pint.residuals as res
@@ -143,7 +143,7 @@ various packages I use as well as some little convenience functions
         return np.array([not i for i in l])
 
 
-# zapping TOAs on given MJDs, before/after some MJD, or within a window of days
+## zapping TOAs on given MJDs, before/after some MJD, or within a window of days
     def mask_toas(toas,before=None,after=None,on=None,window=None):
         cnd=np.array([True for t in toas.get_mjds()])
         if before is not None:
@@ -169,7 +169,7 @@ various packages I use as well as some little convenience functions
         return toas[cnd]
 
 
-# add integer phase wraps between TOAs
+## add integer phase wraps between TOAs
     def add_wraps(toas,mjd,sign,nwrap=1):
         cnd = toas.table['mjd'] > Time(mjd,scale='utc',format='mjd')
         if sign == '-':
@@ -180,7 +180,7 @@ various packages I use as well as some little convenience functions
             raise TypeError('sign must be "+" or "-"')
 
 
-# plot residuals in phase
+## plot residuals in phase
     def plot_fit(toas,model,track_mode="use_pulse_numbers",title=None,xlim=None,ylim=None):
         rs=res.Residuals(toas,model,track_mode=track_mode)
         fig, ax = plt.subplots(figsize=(12,10))
@@ -201,7 +201,7 @@ various packages I use as well as some little convenience functions
         ax.grid()
         return fig, ax
 
-# model uncertainties in pulsar phase over a given range of time
+## model uncertainties in pulsar phase over a given range of time
     def calculate_phase_uncertainties(model, MJDmin, MJDmax, Nmodels=100, params = 'all', error=1*u.us):
         mjds = np.arange(MJDmin,MJDmax)
         Nmjd = len(mjds)
@@ -226,7 +226,7 @@ various packages I use as well as some little convenience functions
         return tnew, dphase
 
 
-# plot uncertainties in phase (uses calculate_phase_uncertainties())
+## plot uncertainties in phase (uses calculate_phase_uncertainties())
     def plot_phase_unc(model,start,end,params='all'):
         if params == 'all':
             print("calculating phase uncertainty due to all parameters")
@@ -249,22 +249,22 @@ various packages I use as well as some little convenience functions
         plt.legend()
 
 
-# workflow
-'''When I'm working on new pulsar solutions, my work flow usually follows something like this:
+## workflow
+When I'm working on new pulsar solutions, my work flow usually follows something like this:
 - load pulsar model/TOAs via get_TOAs() and get_model()
         model = get_model('parfile.par')
         toas = get_toas('toas.tim')
 - make a copy of the TOAs that I will edit (for easy resets)
         newtoas = toas
 - use plot_fit(newtoas), identify bad toas/missing wraps and mask those data, i.e.
-''' 
+ 
     newtoas = mask_toas(newtoas,before=59000,on=59054.321)
     newtoas.compute_pulse_numbers(model)
     add_wraps(newtoas,59166,'-')
     plot_fit(newtoas,model)
 
-'''- once i have the TOAs i want, i fit the data and look at the resids and see how the model changed:
-'''
+- once i have the TOAs i want, i fit the data and look at the resids and see how the model changed:
+
 
     f=WLSFitter(newtoas,model,track_mode='use_pulse_numbers')
     f.model.free_params=['F0'] # XX TOAs, [lowMJD,highMJD]
@@ -273,17 +273,17 @@ various packages I use as well as some little convenience functions
     f.print_summary()
     f.model.compare(model,verbosity='check')
 
-"""- when the model appears to be a good fit, i update the model and add new observations
-"""
+- when the model appears to be a good fit, i update the model and add new observations
+
     model=f.model
     newtoas=mask_toas(toas,before=58000,on=59054.321)
     plot_fit(newtoas,model)
 
-'''- iterate these last two steps until the fit breaks/i run out of data.
+- iterate these last two steps until the fit breaks/i run out of data.
 
-some other, less frequently used snippets
-'''
-# Plot frequency vs residuals
+# some other, less frequently used snippets
+
+## Plot frequency vs residuals
 
     rs=res.Residuals(newtoas,f.model)
     fig,ax = plt.subplots(figsize=(12,10))
@@ -297,7 +297,7 @@ some other, less frequently used snippets
     ax.errorbar(x,y,xerr=newtoas.get_errors().to('s').value*f.model.F0.value,elinewidth=2,lw=0,marker='+')
 
 
-# Plot residuals as a function of orbital phase
+## Plot residuals as a function of orbital phase
 
     x = f.model.orbital_phase(newtoas.get_mjds()).value
     rs=res.Residuals(newtoas,f.model)
@@ -315,7 +315,7 @@ some other, less frequently used snippets
 
     ax.legend(fontsize=15)
 
-# removing/adding ELL1 binary component
+## removing/adding ELL1 binary component
 
     if 'BinaryELL1' in model.components:
         model.remove_component('BinaryELL1')
@@ -329,7 +329,7 @@ some other, less frequently used snippets
 
     model.add_component(cmp,setup=True)
 
-# adding DD binary model
+## adding DD binary model
 
     cmp = BinaryDD()
     cmp.PB.value = 10
@@ -340,7 +340,7 @@ some other, less frequently used snippets
 
     model.add_component(cmp,setup=True)
 
-# adding spindown component
+## adding spindown component
     n = 2
     model.components['Spindown'].add_param(
         parameter.prefixParameter(
