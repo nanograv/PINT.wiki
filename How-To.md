@@ -126,9 +126,10 @@ See [`maskParamter`](https://nanograv-pint.readthedocs.io/en/latest/_autosummary
 
 
 
-below are several tools i use for new pulsar timing, including cleaning TOAs, adding wraps, and fitting parameters
+"""below are several tools i use for new pulsar timing, including cleaning TOAs, adding wraps, and fitting parameters
 
 various packages I use as well as some little convenience functions
+"""    
     import numpy as np
     import matplotlib.pyplot as plt
     import pint.residuals as res
@@ -248,6 +249,7 @@ various packages I use as well as some little convenience functions
         plt.legend()
 
 
+# workflow
 '''When I'm working on new pulsar solutions, my work flow usually follows something like this:
 - load pulsar model/TOAs via get_TOAs() and get_model()
         model = get_model('parfile.par')
@@ -352,4 +354,3 @@ some other, less frequently used snippets
         setup=True
     )
     model.components['Spindown'].validate()
-
