@@ -243,7 +243,7 @@ various packages I use as well as some little convenience functions
         plt.gcf().set_size_inches(12,10)
         plt.plot(t.get_mjds(),dp.std(axis=0),'.',label=plab)
         dt = t.get_mjds() - model.PEPOCH.value*u.d
-        #plt.plot(t.get_mjds(), np.sqrt((model.F0.uncertainty * dt)**2 + (0.5*model.F1.uncertainty*dt**2)**2).decompose(),label='Analytic')
+        plt.plot(t.get_mjds(), np.sqrt((model.F0.uncertainty * dt)**2 + (0.5*model.F1.uncertainty*dt**2)**2).decompose(),label='Analytic')
         plt.xlabel('MJD')
         plt.ylabel('Phase Uncertainty (cycles)')
         plt.legend()
@@ -252,10 +252,10 @@ various packages I use as well as some little convenience functions
 ## workflow
 When I'm working on new pulsar solutions, my work flow usually follows something like this:
 - load pulsar model/TOAs via get_TOAs() and get_model()
-        model = get_model('parfile.par')
-        toas = get_toas('toas.tim')
+    model = get_model('parfile.par')
+    toas = get_toas('toas.tim')
 - make a copy of the TOAs that I will edit (for easy resets)
-        newtoas = toas
+    newtoas = toas
 - use plot_fit(newtoas), identify bad toas/missing wraps and mask those data, i.e.
  
     newtoas = mask_toas(newtoas,before=59000,on=59054.321)
