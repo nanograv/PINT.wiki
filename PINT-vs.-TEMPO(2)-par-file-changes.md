@@ -15,4 +15,7 @@ The changes between PINT and TEMPO/TEMPO2 par files:
 | `KIN` (DDK only) | `180d - KIN` | No change |
 | `KOM` (DDK only) | `90d - KOM` | No change |
 
-Currently implemented in `src/pint/models/parfile_format.py`
+Currently implemented in as `model.as_parfile(format="tempo")` etc.  Or:
+```
+convert_parfile src/pint/data/examples/NGC6440E.par -f tempo2 -o test.par
+```
