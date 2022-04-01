@@ -1,5 +1,28 @@
 Quick solutions to common tasks (taken from #pint and elsewhere)
 
+## How to upgrade PINT:
+With `pip`:
+```
+pip install -U pint-pulsar
+```
+With `conda`:
+```
+conda update pint-pulsar
+```
+
+## How to go to a specific version of PINT:
+With `pip`:
+```
+pip install -U pint-pulsar==0.8.4
+```
+or similar.
+
+With `conda`:
+```
+conda install pint-pulsar=0.8.4
+```
+or similar.
+
 ### Find data files for testing/tutorials
 The data files (par and tim) associated with the tutorials and other examples can be located via [`pint.config.examplefile()`](https://nanograv-pint.readthedocs.io/en/latest/_autosummary/pint.config.examplefile.html#pint.config.examplefile) (available via the [`pint.config`](https://nanograv-pint.readthedocs.io/en/latest/_autosummary/pint.config.examplefile.html#pint.config.examplefile) module):
 ```python
