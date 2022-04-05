@@ -134,4 +134,80 @@ def plot_phase_unc(model,start,end,params='all'):
     plt.ylabel('Phase Uncertainty (cycles)')
     plt.legend()
 ```
+## Less common tools
 
+### Plot frequency against residuals
+```
+rs=res.Residuals(newtoas,f.model)
+fig,ax = plt.subplots(figsize=(12,10))
+ax.tick_params(labelsize=15)
+ax.set_ylabel('Frequency [MHz]',fontsize=18)
+ax.set_xlabel('Phase residuals',fontsize=18)
+
+y = newtoas.get_freqs().to('MHz').value
+x = rs.calc_phase_resids()
+
+ax.errorbar(x,y,xerr=newtoas.get_errors().to('s').value*f.model.F0.value,elinewidth=2,lw=0,marker='+')
+```
+
+### Plot residuals in orbital phase 
+```
+x = f.model.orbital_phase(newtoas.get_mjds()).value
+rs=res.Residuals(newtoas,f.model)
+y = rs.calc_phase_resids()
+
+fig, ax = plt.subplots(figsize=(12,10))
+ax.tick_params(labelsize=15)
+ax.set_xlabel('Orbital Phase',fontsize=18)
+ax.set_ylabel('Phase Residuals',fontsize=18)
+ax.grid()
+for mjd in np.unique(newtoas.get_mjds().astype(int)):
+    cnd = dot(newtoas.get_mjds().astype(int) == mjd,newtoas.get_errors().astype(int) <= 125*u.us)
+    ax.errorbar(x[cnd],y[cnd],yerr=(newtoas.get_errors().to('s')*f.model.F0.quantity).value[cnd],elinewidth=2,lw=0,marker='+',label=mjd.value)
+
+
+ax.legend(fontsize=15)
+```
+
+### Removing/adding binary components
+
+```
+if 'BinaryELL1' in model.components:
+    model.remove_component('BinaryELL1')
+
+cmp = BinaryELL1()
+cmp.PB.value = 10
+cmp.EPS1.value = 1e-5
+cmp.EPS2.value = 1e-5 
+cmp.TASC.value = 59200
+cmp.A1.value = 10
+
+model.add_component(cmp,setup=True)
+```
+```
+cmp = BinaryDD()
+cmp.PB.value = 10
+cmp.ECC.value = 0.8
+cmp.T0.value = 59251.
+cmp.OM.value = 269.
+cmp.A1.value = 136.9
+
+model.add_component(cmp,setup=True)
+```
+
+### Add spin-down component of a given order
+```
+n = 2
+model.components['Spindown'].add_param(
+    parameter.prefixParameter(
+        name='F'+str(n),
+        value=0.0,
+        units=u.Hz/u.s**n,
+        frozen=False,
+        parameter_type="float",
+        longdouble=True
+    ),
+    setup=True
+)
+model.components['Spindown'].validate()
+```
