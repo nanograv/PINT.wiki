@@ -1,6 +1,6 @@
 Quick solutions to common tasks (taken from #pint and elsewhere)
 
-## How to upgrade PINT:
+### How to upgrade PINT:
 With `pip`:
 ```
 pip install -U pint-pulsar
@@ -10,7 +10,7 @@ With `conda`:
 conda update pint-pulsar
 ```
 
-## How to go to a specific version of PINT:
+### How to go to a specific version of PINT:
 With `pip`:
 ```
 pip install -U pint-pulsar==0.8.4
