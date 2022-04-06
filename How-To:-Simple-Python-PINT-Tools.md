@@ -1,6 +1,6 @@
 Posted by Alex McEwen
 
-Below are several tools I use for new pulsar timing, including cleaning TOAs, adding wraps, and fitting parameters. 
+Below are several tools I use for new pulsar timing, including cleaning TOAs, adding wraps, and fitting parameters. Please send suggestions/comments/questions to aemcewen@uwm.edu.
 
 ### Load various packages as well as some little convenience functions:
 
