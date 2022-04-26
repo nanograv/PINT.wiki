@@ -162,7 +162,7 @@ log.add(
     filter=pint.logging.LogFilter(),
 )
 ```
-That sets up the logging and ensures it will play nicely with the rest of PINT.  You can customize the level, the destination (e.g., file, `stderr`, ...) and format.  The [`LogFilter`](https://nanograv-pint.readthedocs.io/en/latest/_autosummary/pint.logging.LogFilter.html) suppresses some INFO/DEBUG messages that can clog up your screen: you can make a custom filter as well to add/remove messages.
+That sets up the logging and ensures it will play nicely with the rest of PINT.  Make sure you do `log.remove()`, otherwise previously existing loggers will persist.  You can customize the level, the destination (e.g., file, `stderr`, ...) and format.  The [`LogFilter`](https://nanograv-pint.readthedocs.io/en/latest/_autosummary/pint.logging.LogFilter.html) suppresses some INFO/DEBUG messages that can clog up your screen: you can make a custom filter as well to add/remove messages.
 
 If you want to include a standard way to control the level using command line arguments, you can do:
 ```python
