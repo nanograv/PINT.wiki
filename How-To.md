@@ -147,6 +147,35 @@ showing that the offset we applied has been absorbed by the jump (plus a little 
 
 See [`maskParamter`](https://nanograv-pint.readthedocs.io/en/latest/_autosummary/pint.models.parameter.maskParameter.html#pint.models.parameter.maskParameter) documentation on the ways to select the TOAs.
 
+### Choose a fitter
+See [`Fitter`](https://nanograv-pint.readthedocs.io/en/latest/_autosummary/pint.fitter.html#module-pint.fitter) documentation, but to summarize:  
+
+<table>
+<tr>
+<td></td>
+<th colspan="1">Wideband</th>
+<th colspan="2">Narrowband</th>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<th>Correlated errors (<tt>ECORR</tt> or <tt>RN</tt>)</th>
+<th>No correlated errors</th>
+</tr>
+<tr>
+<th>Downhill</th>
+<td><tt><a href="https://nanograv-pint.readthedocs.io/en/latest/_autosummary/pint.fitter.WidebandDownhillFitter.html#pint.fitter.WidebandDownhillFitter">WidebandDownhillFitter</a></td>
+<td><tt><a href="https://nanograv-pint.readthedocs.io/en/latest/_autosummary/pint.fitter.DownhillGLSFitter.html#pint.fitter.DownhillGLSFitter">DownhillGLSFitter</a></tt></td>
+<td><tt><a href="https://nanograv-pint.readthedocs.io/en/latest/_autosummary/pint.fitter.DownhillWLSFitter.html#pint.fitter.DownhillWLSFitter">DownhillWLSFitter</a></tt></td>
+</tr>
+<tr>
+<th>Not downhill</th>
+<td><tt><a href="https://nanograv-pint.readthedocs.io/en/latest/_autosummary/pint.fitter.WidebandTOAFitter.html#pint.fitter.WidebandTOAFitter">WidebandTOAFitter</a></tt></td>
+<td><tt><a href="https://nanograv-pint.readthedocs.io/en/latest/_autosummary/pint.fitter.GLSFitter.html#pint.fitter.GLSFitter">GLSFitter</a></tt></td>
+<td><tt><a href="https://nanograv-pint.readthedocs.io/en/latest/_autosummary/pint.fitter.WLSFitter.html#pint.fitter.WLSFitter">WLSFitter</a></tt></td>
+</tr>
+</table>
+
 ### Include logging in a script
 PINT now uses [`loguru`](https://github.com/Delgan/loguru) for its logging.  To get this working within a script, try:
 ```python
