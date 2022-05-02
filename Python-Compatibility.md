@@ -2,9 +2,9 @@ For PINT, we recommend following the [writing portable code](http://astropy.read
 
 The target Python releases are:
 
-- Python 2: 2.7.x
+- Python 3.6 or newer
 
-- Python 3: 3.5 or newer
+## Below here is OBSOLETE
 
 This allows for easier writing of code that is portable between different Python versions.
 The recommended workflow is to write Python 3 code that is compatible with Python 2, rather than vice versa.
