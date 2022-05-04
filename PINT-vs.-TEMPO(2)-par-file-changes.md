@@ -14,6 +14,7 @@ The changes between PINT and TEMPO/TEMPO2 par files:
 | `T2CMETHOD` | No Change      | Comment out    |
 | `KIN` (DDK only) | `180d - KIN` | No change |
 | `KOM` (DDK only) | `90d - KOM` | No change |
+| `DMDATA`    | type: `int`      | type: `int`      |
 
 Currently implemented in as `model.as_parfile(format="tempo")` etc.  Or:
 ```
