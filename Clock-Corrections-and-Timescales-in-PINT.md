@@ -1,3 +1,10 @@
+## Location of Files
+Clock corrections internal to PINT can be found by:
+```
+python -c 'import pint.config;print(pint.config.runtimefile("gps2utc.dat"))'
+```
+
+## Clock Corrections
 Clock corrections and timescale conversions in PINT are handled by a combination of astropy Time objects (and its built in timescale transformation capabilities) and clock correction files stored in `pint/datafiles`.
 
 Here we walk through the transformations and how they happen for a typical TOA read from a .tim file.
