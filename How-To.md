@@ -182,16 +182,9 @@ PINT now uses [`loguru`](https://github.com/Delgan/loguru) for its logging.  To 
 import pint.logging
 from loguru import logger as log
 
-log.remove()
-log.add(
-    sys.stderr,
-    level="WARNING",
-    colorize=True,
-    format=pint.logging.format,
-    filter=pint.logging.LogFilter(),
-)
+pint.logging.setup(sink=sys.stderr, level="WARNING", usecolors=True)
 ```
-That sets up the logging and ensures it will play nicely with the rest of PINT.  Make sure you do `log.remove()`, otherwise previously existing loggers will persist.  You can customize the level, the destination (e.g., file, `stderr`, ...) and format.  The [`LogFilter`](https://nanograv-pint.readthedocs.io/en/latest/_autosummary/pint.logging.LogFilter.html) suppresses some INFO/DEBUG messages that can clog up your screen: you can make a custom filter as well to add/remove messages.
+That sets up the logging and ensures it will play nicely with the rest of PINT.  You can customize the level, the destination (e.g., file, `stderr`, ...) and format.  The [`LogFilter`](https://nanograv-pint.readthedocs.io/en/latest/_autosummary/pint.logging.LogFilter.html) suppresses some INFO/DEBUG messages that can clog up your screen: you can make a custom filter as well to add/remove messages.
 
 If you want to include a standard way to control the level using command line arguments, you can do:
 ```python
@@ -204,16 +197,9 @@ parser.add_argument(
     dest="loglevel",
 )
 ...
-log.remove()
-log.add(
-    sys.stderr,
-    level=args.loglevel,
-    colorize=True,
-    format=pint.logging.format,
-    filter=pint.logging.LogFilter(),
-)
+pint.logging.setup(level=args.loglevel, ...)
 ```
-assuming you are using `argparse`.  Note that `loguru` doesn't let you change existing loggers: you should just remove and add.
+assuming you are using `argparse`.  Note that `loguru` doesn't let you change existing loggers: you should just remove and add (which the `setup()` function does).
 
 # New pulsar timing tools
 
