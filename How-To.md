@@ -58,6 +58,14 @@ m, t = get_model_and_toas(parfile, timfile)
 ### Select TOAs
 You can index by column name into the TOAs object, so you can do `toas["observatory"]` or whatever the column is called; and that's an array, so you can do `toas["observatory"]=="arecibo"` to get a Boolean array; and you can index with boolean arrays, so you can do `toas[toas["observatory"]=="arecibo"]` to get a new TOAs object referencing a subset.
 
+### Modify TOAs
+The TOAs have a table with `mjd`, `mjd_float`, `tdb`, and `tdbld` columns.  To modify them all safely and consistently the best way is to use:
+```python
+t.adjust_TOAs(dt)
+```
+where `dt` is an `astropy.time.TimeDelta` object.  This function does not change the pulse numbers column, if present, but does recompute `mjd_float`, the TDB times, and the observatory positions and velocities.
+
+
 ### Avoid "KeyError: 'obs_jupiter_pos' error when trying to grab residuals?"
 You need to have the TOAs object compute the positions of the planets and add them to the table.
 ```python
