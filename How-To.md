@@ -1,4 +1,4 @@
-Quick solutions to common tasks (taken from #pint and elsewhere)
+Quick solutions to common tasks (taken from #pint and elsewhere). It's also worth checking [the PINT HOWTOs](https://nanograv-pint.readthedocs.io/en/latest/howto.html#how-tos), particularly as some things that used to be here were moved there.
 
 ### How to upgrade PINT:
 With `pip`:
