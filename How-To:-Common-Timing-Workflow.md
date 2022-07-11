@@ -1,3 +1,6 @@
+It's also worth checking [the PINT HOWTOs](https://nanograv-pint.readthedocs.io/en/latest/howto.html#how-tos), particularly as some things that used to be here were moved there.
+
+
 Posted by Alex McEwen
 
 When I'm working on new pulsar solutions, my work flow usually follows something like this. This uses some of the basic tools that are included in the [How-To](https://github.com/nanograv/PINT/wiki/How-To). Please send suggestions/comments/questions to aemcewen@uwm.edu.
