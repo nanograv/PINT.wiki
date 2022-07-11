@@ -1,3 +1,5 @@
+It's also worth checking [the PINT HOWTOs](https://nanograv-pint.readthedocs.io/en/latest/howto.html#how-tos), particularly as some things that used to be here were moved there.
+
 Posted by Alex McEwen
 
 Below are several tools I use for new pulsar timing, including cleaning TOAs, adding wraps, and fitting parameters. Please send suggestions/comments/questions to aemcewen@uwm.edu.
