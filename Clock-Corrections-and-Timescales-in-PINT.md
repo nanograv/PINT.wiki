@@ -1,11 +1,6 @@
-## Location of Files
-Clock corrections internal to PINT can be found by:
-```
-python -c 'import pint.config;print(pint.config.runtimefile("gps2utc.dat"))'
-```
 
 ## Clock Corrections
-Clock corrections and timescale conversions in PINT are handled by a combination of astropy Time objects (and its built in timescale transformation capabilities) and clock correction files stored in `pint/datafiles`.
+Clock corrections and timescale conversions in PINT are handled by a combination of astropy Time objects (and its built in timescale transformation capabilities) and clock files accessed as needed via the [IPTA Clock Repository](https://ipta.github.io/pulsar-clock-corrections/).
 
 Here we walk through the transformations and how they happen for a typical TOA read from a .tim file.
 
@@ -40,15 +35,13 @@ In [10]: t2.isot
 Out[10]: '2012-06-30T06:00:00.000000000'
 ```
 
-> WARNING: I (@paulray) think we need to look through PINT for Time inits with `format='mjd'` and make sure they are correct. Those may break on leap second days. They should probably all be `format='pulsar_mjd'`
-
 ## Converting UTC(obs) to other realizations of UTC
 
-Given a UTC(obs), PINT applies clock corrections to convert to UTC(GPS).  This can be done using either TEMPO or Tempo2 format clock files.  The default is to use the set of TEMPO clock files distributed with PINT in `pint/datafiles`. These correct UTC as measured by the observatory clock to the UTC(GPS) timescale from GPS.
+Given a UTC(obs), PINT applies clock corrections to convert to UTC(GPS).  This can be done using either TEMPO or Tempo2 format clock files.  The default is to use files from the IPTA Clock Repository. These correct UTC as measured by the observatory clock to the UTC(GPS) timescale from GPS.
 
 > NOTE: I (@paulray) really don't have a good understanding of the TEMPO clock correction files.  What is the deal with the two columns?  If you apply the clock correction, exactly what timescale are you on?  Is it always UTC(GPS)? Could someone add a better explanation of them here?  In most comments and docs, it says things like "apply the clock correction" without clearly defining what timescale the correction goes from and to. Tempo2 is generally clearer in its clock correction strategy.
 
-A further correction can be applied to convert UTC(GPS) to "UTC" (which I think means UTC(USNO), but this should be confirmed).  This is done by default using the Tempo2-format gps2utc.clk file in `pint/datafiles`.  Those corrections are derived from [BIPM Circular T](http://www.bipm.org/en/bipm-services/timescales/time-ftp/Circular-T.html).  Whether this correction is applied is controlled by the `include_gps` argument to `pint.observatory.observatory.get_observatory()`.
+A further correction can be applied to convert UTC(GPS) to "UTC" (which I think means UTC(USNO), but this should be confirmed).  This is done by default using the Tempo2-format gps2utc.clk file from the IPTA Clock Repository.  Those corrections are derived from [BIPM Circular T](http://www.bipm.org/en/bipm-services/timescales/time-ftp/Circular-T.html).  Whether this correction is applied is controlled by the `apply_gps2utc` property of the `Observatory` object, and is defined in observatories.json or at observatory creation. The file can be found here `pint.config.runtimefile("observatories.json")`.  (Note: For advanced users, this can be overridden by specifying the `apply_gps2utc` kwarg to `pint.observatory.observatory.get_observatory()`)
 
 ## Converting UTC to TAI
 
